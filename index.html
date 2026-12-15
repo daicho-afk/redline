@@ -195,6 +195,7 @@ body.touch #evLine{top:calc(max(12px,env(safe-area-inset-top)) + 4px);left:auto;
 #nextBox{display:block;text-align:left;width:min(420px,88vw);padding:12px 16px 12px 18px!important;margin:4px 0 14px;border:1.5px solid var(--red)!important;border-left:5px solid var(--red)!important;background:linear-gradient(90deg,rgba(214,32,32,.22),rgba(10,10,12,.85));color:#fff!important;letter-spacing:.04em!important;animation:nbP 2.4s ease-in-out infinite}
 #nextBox i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;color:#ff8b8b} #nextBox b{display:block;font-size:22px;font-style:italic;margin:3px 0 2px;letter-spacing:.04em} #nextBox span{display:block;font-size:11.5px;color:#c9ced6;letter-spacing:.08em;line-height:1.4} #nextBox em{display:inline-block;font-style:normal;margin-top:8px;background:var(--red);padding:7px 16px;font-size:14px;font-weight:700;letter-spacing:.2em}
 body:not(.portrait) #nextBox{position:fixed;z-index:21;right:max(5vw,env(safe-area-inset-right));bottom:max(7vh,env(safe-area-inset-bottom));width:min(400px,42vw);margin:0} @media (max-height:480px){body:not(.portrait) #nextBox{padding:9px 12px 10px 14px!important} body:not(.portrait) #nextBox b{font-size:18px} body:not(.portrait) #nextBox em{margin-top:6px;padding:5px 12px;font-size:12px}}
+.card.ev em span.lk{display:inline-block;width:10px;height:12px;margin-right:7px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M3 6V4a3 3 0 0 1 6 0v2' fill='none' stroke='%239aa1ab' stroke-width='1.6'/%3E%3Crect x='1' y='6' width='10' height='8' rx='1' fill='%239aa1ab'/%3E%3C/svg%3E") no-repeat center/contain} #nextBox em i.pl{display:inline-block;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin-right:9px;vertical-align:-1px}
 #nextBox.boss{border-color:#ffb020!important;background:linear-gradient(90deg,rgba(255,176,32,.2),rgba(10,10,12,.85))} #nextBox.boss em{background:#ffb020;color:#000} @keyframes nbP{50%{box-shadow:0 0 22px rgba(214,32,32,.45)}}
 .card.ev{cursor:pointer} .card.ev em{display:block;font-style:normal;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.14em} .card.ev em.go{color:#fff;background:var(--red);padding:6px 10px;width:fit-content} .card.won em.go{background:transparent;border:1px solid var(--line);color:#c9ced6} .card.ev em.why{color:#9aa1ab;font-weight:600}
 .chk{font-size:13px;letter-spacing:.1em;padding:6px 0 6px 26px;position:relative;color:#d6dae0} .chk:before{content:'';position:absolute;left:2px;top:6px;width:14px;height:14px;border:1.5px solid #888} .chk.ok{color:#8fe39a} .chk.ok:before{content:'✓';border-color:#8fe39a;color:#8fe39a;font-size:12px;line-height:14px;text-align:center}
@@ -255,7 +256,7 @@ body.portrait #garage{grid-template-columns:1fr 1fr} body.portrait #gTop,body.po
   <div id="cStunt"></div><div id="cPop"></div>
 </div>
 <div id="buyDlg" class="hidden"><div id="buyBox"><div class="bk">CONFIRM PURCHASE</div><div id="buyName"></div><div id="buyPrice"></div><div id="buyAfter"></div><div class="bb"><button id="buyNo">CANCEL</button><button id="buyYes">BUY</button></div></div></div>
-<div id="results" class="layer hidden"><div id="resBox"><h1>RESULTS</h1><div id="resBody"></div><div class="resB"><button id="resOk">MENU</button><button id="resNext">NEXT ▶</button></div></div></div>
+<div id="results" class="layer hidden"><div id="resBox"><h1>RESULTS</h1><div id="resBody"></div><div class="resB"><button id="resOk">MENU</button><button id="resNext">NEXT ›</button></div></div></div>
 <div id="fade"></div><div id="crashMsg">CRASHED</div>
 <div id="hud" class="layer hidden">
   <div id="hFps"></div>
@@ -1808,7 +1809,7 @@ function makeTextures() {
   }
   { // expressway gantry signs (top) + chevrons (bottom strip)
     const c = cvs(1024, 512), g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512);
-    const gs = [['C1 Inner Circular', '都心環状線', '↑'], ['Ginza  2km', '銀座', '↑'], ['Bayshore Route', '湾岸線 ・ 羽田', '↖'], ['TUNNEL  900m', 'トンネル ライト点灯', '↑']];
+    const gs = [['C1 Inner Circular', '都心環状線', '↑\uFE0E'], ['Ginza  2km', '銀座', '↑\uFE0E'], ['Bayshore Route', '湾岸線 ・ 羽田', '↖\uFE0E'], ['TUNNEL  900m', 'トンネル ライト点灯', '↑\uFE0E']];
     g.textBaseline = 'middle';
     gs.forEach((s, i) => {
       const x = (i % 2) * 512, y = (i >> 1) * 192; g.fillStyle = '#0b6a3c'; g.fillRect(x + 6, y + 6, 500, 180); g.strokeStyle = '#e8f2ea'; g.lineWidth = 5; g.strokeRect(x + 14, y + 14, 484, 164);
@@ -3300,7 +3301,7 @@ const CAREER = (() => {
       <div class="rrow"><span>RECORDS</span><b>score ${(rec.score || 0).toLocaleString('en-US')} · combo ×${rec.combo || 1} · wheelie ${f1(rec.wheelie)} s · stoppie ${f1(rec.stoppie)} s · ${Math.round(rec.top || 0)} km/h</b></div>
       <div class="rrow"><span>ACHIEVEMENTS</span><b>${Object.keys(S.ach).length} / ${ACH.length}${Object.keys(S.ach).length ? ' · ' + Object.keys(S.ach).join(', ') : ''}</b></div>`;
     const d = bikeById(CFG.bike), map = curMap();
-    $('misList').innerHTML = MIS.map(m => { const ok = !!S.done[m.id], el = !m.f || m.f(d, map); return `<div class="mis${ok ? ' ok' : ''}${el || ok ? '' : ' na'}"><b>${ok ? '✓ ' : ''}${m.n}</b><span>${m.t}</span><i class="d${m.d}">${DIFF[m.d]} · ${m.c}</i><em>${ok ? 'DONE' : el ? '+' + m.xp + ' XP · +$' + m.cr : 'OTHER BIKE / MAP'}</em></div>`; }).join('');
+    $('misList').innerHTML = MIS.map(m => { const ok = !!S.done[m.id], el = !m.f || m.f(d, map); return `<div class="mis${ok ? ' ok' : ''}${el || ok ? '' : ' na'}"><b>${ok ? '✓\uFE0E ' : ''}${m.n}</b><span>${m.t}</span><i class="d${m.d}">${DIFF[m.d]} · ${m.c}</i><em>${ok ? 'DONE' : el ? '+' + m.xp + ' XP · +$' + m.cr : 'OTHER BIKE / MAP'}</em></div>`; }).join('');
   }
   function init() { load(); if (fresh) { for (const id in CFG.custom || {}) { const c = CFG.custom[id]; for (const k in c) S.owned[id + '|' + k + '|' + c[k]] = 1; } save(); } sanitize(); // parts fitted before the career existed stay owned
     if (!playable(CFG.map)) CFG.map = 'training'; if (!['career', 'free', 'stunt', 'traffic', 'time'].includes(CFG.mode)) CFG.mode = 'career'; menuUI();
@@ -3467,7 +3468,7 @@ const EVENTS = (() => {
   function evCard(e) { const st = S().ev[e.id] || {}, open = evOpen(e), rv = e.rv ? RV[e.rv] : null;
     const what = e.type === 'race' || e.type === 'drag' ? (e.dist >= 1000 ? e.dist / 1000 + ' km' : e.dist + ' m') + ' vs ' + rv.n + ' (' + bikeById(rv.b).name + ')' : e.type === 'stunt' ? e.time + ' s · beat ' + rv.n + ' ' + rv.stunt.toLocaleString('en-US') + ' pts' : 'survive ' + e.time + ' s in traffic';
     const why = open ? '' : e.boss && chOpen(e.ch) ? 'WIN THE CHAPTER EVENTS + ' + CH[e.ch - 1].mis + ' MISSIONS' : chOpen(e.ch) ? 'UNLOCK TOKYO MIDNIGHT FIRST' : 'BEAT THE CHAPTER ' + (e.ch - 1) + ' BOSS';
-    return `<div class="card ev${open ? '' : ' lock'}${st.won ? ' won' : ''}" data-ev="${e.id}"><b>${e.boss && !/^BOSS/.test(e.name) ? 'BOSS · ' : ''}${e.name}</b><span>${TYPE[e.type]} · ${what} · ${e.map === 'tokyo' ? 'TOKYO MIDNIGHT' : 'TRAINING PARK'}</span>${open ? `<em class="go">${st.won ? '✓ WON · RACE AGAIN ▶' : 'START ▶ · PRIZE $' + e.pz.toLocaleString('en-US')}</em>` : `<em class="why">🔒 ${why}</em>`}</div>`; }
+    return `<div class="card ev${open ? '' : ' lock'}${st.won ? ' won' : ''}" data-ev="${e.id}"><b>${e.boss && !/^BOSS/.test(e.name) ? 'BOSS · ' : ''}${e.name}</b><span>${TYPE[e.type]} · ${what} · ${e.map === 'tokyo' ? 'TOKYO MIDNIGHT' : 'TRAINING PARK'}</span>${open ? `<em class="go">${st.won ? '✓\uFE0E WON · RACE AGAIN ›' : 'START · PRIZE $' + e.pz.toLocaleString('en-US') + ' ›'}</em>` : `<em class="why"><span class="lk"></span>${why}</em>`}</div>`; }
   /* ---------- "what do I do next": one clear action, shown on the main menu and after every result ---------- */
   function nextStep() {
     const s = S(), c = Math.min(s.ch || 1, CH.length), C = CH[c - 1], mis = Object.keys(s.done).length;
@@ -3483,7 +3484,7 @@ const EVENTS = (() => {
   function missions() { CFG.mode = 'career'; saveCfg(); startRide(); }
   function what(e) { const rv = e.rv ? RV[e.rv] : null; return e.type === 'race' || e.type === 'drag' ? (e.dist >= 1000 ? e.dist / 1000 + ' KM' : e.dist + ' M') + ' VS ' + rv.n : e.type === 'stunt' ? e.time + ' S · BEAT ' + rv.stunt.toLocaleString('en-US') + ' PTS' : 'SURVIVE ' + e.time + ' S IN TRAFFIC'; }
   function nextUI() { const n = nextStep(), el = $('nextBox'); if (!el) return n;
-    el.innerHTML = `<i>NEXT STEP · ${n.tag}</i><b>${n.title}</b><span>${n.sub}</span><em>▶ START</em>`; el.classList.toggle('boss', !!n.boss); el.onclick = () => { audio.resume(); nextStep().go(); }; return n; }
+    el.innerHTML = `<i>NEXT STEP · ${n.tag}</i><b>${n.title}</b><span>${n.sub}</span><em><i class="pl"></i>START</em>`; el.classList.toggle('boss', !!n.boss); el.onclick = () => { audio.resume(); nextStep().go(); }; return n; }
   function ui() {
     const s = S(), c = Math.min(s.ch || 1, CH.length), C = CH[c - 1], nx = [...C.ev, C.boss].find(e => !(s.ev[e.id] && s.ev[e.id].won)), mis = Object.keys(s.done).length;
     $('contBody').innerHTML = `<div class="rrow"><span>CHAPTER ${c} / ${CH.length}</span><b>${C.n}</b></div><div class="rrow"><span>MONEY</span><b>${money()}</b></div><div class="rrow"><span>BIKE</span><b>${bike.def.name}</b></div>
@@ -3500,7 +3501,7 @@ const EVENTS = (() => {
   }
   function init() { const s = S(); if (!s.bikes || typeof s.bikes !== 'object') { s.bikes = { rl250: { km: 0, wins: 0 } }; if (!CAREER.wasFresh) { const b = bikeById(CFG.bike).id; s.bikes[b] = s.bikes[b] || { km: 0, wins: 0 }; s.cr = Math.max(s.cr, 1000); } else { s.cr = Math.max(s.cr, 1000); CFG.bike = 'rl250'; } }
     if (!s.ev || typeof s.ev !== 'object') s.ev = {}; if (!(s.ch >= 1)) s.ch = 1; if (!(s.slots >= 2)) s.slots = Math.max(3, Object.keys(s.bikes).length); if (!owns(CFG.bike)) CFG.bike = Object.keys(s.bikes)[0]; save(); }
-  function resultButtons(retryId) { const n = nextStep(); $('resNext').textContent = retryId ? 'RETRY ▶' : 'NEXT: ' + n.title + ' ▶'; $('resNext').onclick = () => { show('results', false); retryId ? start(retryId) : nextStep().go(); }; }
+  function resultButtons(retryId) { const n = nextStep(); $('resNext').textContent = retryId ? 'RETRY ›' : 'NEXT: ' + n.title + ' ›'; $('resNext').onclick = () => { show('results', false); retryId ? start(retryId) : nextStep().go(); }; }
   return { nextStep, nextUI, resultButtons, init, ui, start, stepAI, placeAI, update, hold, cur, onQuit, crashed, owns, buy, sell, expand, price, sellPrice, slotPrice, SLOT_MAX, upkeep, CH, ALL, RV, _ownAll: () => { for (const d of BIKES) S().bikes[d.id] = S().bikes[d.id] || { km: 0 }; S().slots = 99; } };
 })();
 
