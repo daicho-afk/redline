@@ -195,7 +195,7 @@ body.touch #evLine{top:calc(max(12px,env(safe-area-inset-top)) + 4px);left:auto;
 #cNm{font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:3px;min-height:12px} #cMis{margin-top:5px;font-size:10px;letter-spacing:.1em;color:#c9ced6;line-height:1.35}
 #cStunt{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:13px;letter-spacing:.2em;background:rgba(0,0,0,.5);padding:5px 12px;opacity:0;transition:opacity .2s;white-space:nowrap} #cStunt b{color:var(--red)}
 #cPop{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:15px;font-weight:700;font-style:italic;letter-spacing:.22em;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px #000} #cPop.show{opacity:1} #cPop.c{color:var(--red)} #cPop.m,#cPop.u{color:#fff;border-bottom:2px solid var(--red);padding-bottom:3px} #cPop.l{color:var(--dim)}
-body.portrait #cBox{top:calc(max(12px,env(safe-area-inset-top)) + 132px)} body.portrait #cPop{font-size:12px;top:26%} body.portrait #cStunt{top:36%}
+body.touch:not(.portrait) #cBox{right:auto;left:max(12px,env(safe-area-inset-left));text-align:left;border-right:0;border-left:2px solid var(--red);background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0))} body.portrait #cBox{top:calc(max(12px,env(safe-area-inset-top)) + 132px)} body.portrait #cPop{font-size:12px;top:26%} body.portrait #cStunt{top:36%}
 #results{z-index:40!important;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.78)} #results.hidden{display:none} #resBox{width:min(440px,92vw);max-height:90vh;overflow:auto;background:rgba(8,8,10,.94);border:1px solid var(--line);padding:20px 24px} #resBox h1{font-size:24px;font-style:italic;letter-spacing:.3em;margin:0 0 10px} #resOk{margin-top:14px;width:100%;padding:10px;background:var(--red);color:#fff;font-weight:700;letter-spacing:.3em}
 .rrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em} .rrow span{color:var(--dim);white-space:nowrap} .rrow b{text-align:right;font-weight:600} .rrow em{color:var(--red);font-style:normal;font-size:10px;letter-spacing:.2em}
 .mbar{height:3px;background:rgba(255,255,255,.12);margin:4px 0 6px} .mbar u{display:block;height:100%;background:var(--red)}
@@ -3867,7 +3867,21 @@ function updateAudio(dt) {
 /* ---------- HUD + dashboard ---------- */
 const hudC = {};
 function setTxt(id, v) { if (hudC[id] !== v) { hudC[id] = v; $(id).textContent = v; } }
+/* keeps the top-of-screen HUD blocks from covering each other: each block is pushed below any block already placed that shares its columns */
+let _hudLayT = 0;
+function hudLayout(now) {
+  now = performance.now(); if (now - _hudLayT < 250) return; _hudLayT = now;
+  const vis = e => e && e.offsetParent !== null && !e.closest('.hidden') && e.getBoundingClientRect().width > 0, placed = [];
+  const put = (e, minTop) => { if (!vis(e)) return; e.style.top = ''; let r = e.getBoundingClientRect(), top = Math.max(r.top, minTop || 0);
+    for (let k = 0; k < 6; k++) { let moved = false; for (const q of placed) if (r.left < q.right - 2 && r.right > q.left + 2 && top < q.bottom + 6 && top + r.height > q.top - 2) { top = q.bottom + 6; moved = true; } if (!moved) break; }
+    if (Math.abs(top - r.top) > 1) e.style.top = top + 'px'; placed.push({ left: r.left, right: r.right, top, bottom: top + r.height }); };
+  for (const id of ['tHorn', 'tLight', 'tCam', 'tPause']) { const e = $(id); if (vis(e)) placed.push(e.getBoundingClientRect()); }
+  put($('hudTop')); put($('evLine')); put($('cBox'));
+  const low = placed.reduce((m, q) => Math.max(m, q.bottom), 0); /* stunt / milestone pop-ups go below the whole stack */
+  for (const id of ['cPop', 'cStunt']) { const e = $(id); if (!e) continue; e.style.top = ''; const t = e.getBoundingClientRect().top; if (t < low + 8) e.style.top = (low + 8 + (id === 'cStunt' ? 34 : 0)) + 'px'; }
+}
 function updateHUD(now) {
+  hudLayout(now);
   const kmh = Math.round(bike.v * 3.6), gear = bike.gear === 0 ? 'N' : String(bike.gear);
   setTxt('hSpeed', kmh); setTxt('hGear', gear); setTxt('hOdo', (bike.odo / 1000).toFixed(2));
   const rf = clamp(bike.rpm / (bike.S.redline * 1.03), 0, 1), bar = $('hRpmBar');
