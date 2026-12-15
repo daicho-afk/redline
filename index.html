@@ -72,6 +72,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 input{-webkit-user-select:text;user-select:text;font:inherit;letter-spacing:.2em;color:#fff;background:#0c0c0e;border:1px solid var(--line);padding:6px 8px;width:130px;text-transform:uppercase;outline:none;border-radius:0}
 input:focus{border-color:var(--red)}
 body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} body.portrait .panel{width:100%;align-self:stretch;max-height:46vh} body.portrait #menuList{margin-top:2vh} body.portrait .logo{font-size:48px}
+#menuLeft{max-height:100%;overflow-y:auto;scrollbar-width:none} @media (max-height:480px){#menuFoot{display:none} #menuList button{font-size:15px!important;padding:4px 0 4px 14px!important;letter-spacing:.14em} .logo small{margin-top:8px!important}}
 @media (max-height:480px){.logo{font-size:40px}.logo small{margin-top:14px;font-size:10px}#menuList{margin-top:14px}#menuList button{font-size:17px;padding:5px 0 5px 14px}#menuList #mStart{font-size:23px;margin-bottom:5px}.panel{padding:14px 16px;max-height:90vh}.card{padding:9px 12px}.card b{font-size:17px}.row{padding:4px 0}}
 </style>
 <div id="menu" class="layer hidden">
@@ -79,7 +80,8 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
     <div>
       <div class="logo">REDLINE<small>MOTORCYCLE SIMULATOR</small></div><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button>
       <div id="menuList">
-        <button data-p="pCont" class="hero">CONTINUE CAREER</button>
+        <button id="nextBox"></button>
+        <button data-p="pCont">CAREER OVERVIEW</button>
         <button data-p="pEv">EVENTS</button>
         <button data-p="pMap">WORLD MAP</button>
         <button data-p="pBike">MY GARAGE</button>
@@ -190,6 +192,13 @@ body.touch #evLine{top:calc(max(12px,env(safe-area-inset-top)) + 4px);left:auto;
 #menuList button.hero{color:#fff;font-size:26px;font-weight:700;border-color:var(--red);margin-bottom:6px} .rideB,.buyB{display:block;width:100%;padding:10px;margin:8px 0;background:var(--red);color:#fff;font-weight:700;letter-spacing:.3em} .buyB{width:auto;padding:7px 14px;margin:0;font-size:11px;letter-spacing:.2em}
 .own{display:flex;gap:6px;align-items:stretch} .own .brow{flex:1} .sellB{font-size:10px;letter-spacing:.12em;border:1px solid var(--line);padding:0 8px;color:var(--dim)} .card.ev.won{border-color:rgba(225,6,0,.5)} .card.ev.won i{color:var(--red)} #pCont h3,#pEv h3{font-size:12px;letter-spacing:.24em;margin:14px 0 6px;color:#dfe3ea} #pEv h3.dim{color:var(--dim)}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:8px 10px;margin-top:6px} .mrow b{display:block;font-size:13px;letter-spacing:.12em} .mrow span{display:block;font-size:10px;color:#c9ced6;margin-top:2px} .mrow i{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--dim);white-space:nowrap} .mrow.own{border-color:rgba(225,6,0,.5)} .mrow.own i{color:var(--red)} .mrow.lock{opacity:.45} #gTry{order:-2;flex:0 0 auto;margin:0 calc(50% - 50vw) 2px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;pointer-events:auto;display:flex;align-items:center;gap:8px;background:rgba(8,8,10,.88);border:1px solid var(--line);border-left:3px solid var(--red);padding:8px 10px;white-space:nowrap} #gTry.hidden{display:none} #gTry:not(.hidden)+*{} #gBot>#gTry{flex-basis:100%;justify-content:center;box-sizing:border-box} #gTry b{display:block;font-size:11px;letter-spacing:.18em;color:#cfd4dc} #gTry span{display:block;font-size:18px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums} #gTry .gbtn{min-height:42px}
+#nextBox{display:block;text-align:left;width:min(420px,88vw);padding:12px 16px 12px 18px!important;margin:4px 0 14px;border:1.5px solid var(--red)!important;border-left:5px solid var(--red)!important;background:linear-gradient(90deg,rgba(214,32,32,.22),rgba(10,10,12,.85));color:#fff!important;letter-spacing:.04em!important;animation:nbP 2.4s ease-in-out infinite}
+#nextBox i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;color:#ff8b8b} #nextBox b{display:block;font-size:22px;font-style:italic;margin:3px 0 2px;letter-spacing:.04em} #nextBox span{display:block;font-size:11.5px;color:#c9ced6;letter-spacing:.08em;line-height:1.4} #nextBox em{display:inline-block;font-style:normal;margin-top:8px;background:var(--red);padding:7px 16px;font-size:14px;font-weight:700;letter-spacing:.2em}
+body:not(.portrait) #nextBox{position:fixed;z-index:21;right:max(5vw,env(safe-area-inset-right));bottom:max(7vh,env(safe-area-inset-bottom));width:min(400px,42vw);margin:0} @media (max-height:480px){body:not(.portrait) #nextBox{padding:9px 12px 10px 14px!important} body:not(.portrait) #nextBox b{font-size:18px} body:not(.portrait) #nextBox em{margin-top:6px;padding:5px 12px;font-size:12px}}
+#nextBox.boss{border-color:#ffb020!important;background:linear-gradient(90deg,rgba(255,176,32,.2),rgba(10,10,12,.85))} #nextBox.boss em{background:#ffb020;color:#000} @keyframes nbP{50%{box-shadow:0 0 22px rgba(214,32,32,.45)}}
+.card.ev{cursor:pointer} .card.ev em{display:block;font-style:normal;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.14em} .card.ev em.go{color:#fff;background:var(--red);padding:6px 10px;width:fit-content} .card.won em.go{background:transparent;border:1px solid var(--line);color:#c9ced6} .card.ev em.why{color:#9aa1ab;font-weight:600}
+.chk{font-size:13px;letter-spacing:.1em;padding:6px 0 6px 26px;position:relative;color:#d6dae0} .chk:before{content:'';position:absolute;left:2px;top:6px;width:14px;height:14px;border:1.5px solid #888} .chk.ok{color:#8fe39a} .chk.ok:before{content:'✓';border-color:#8fe39a;color:#8fe39a;font-size:12px;line-height:14px;text-align:center}
+#resBox .resB #resOk{background:transparent;margin-top:0;width:auto;letter-spacing:.14em} #resBox .resB{display:flex;gap:10px;margin-top:16px} #resBox .resB button{flex:1;min-height:50px;font-weight:700;letter-spacing:.14em;border:1.5px solid var(--line);color:#fff} #resNext{background:var(--red);border-color:var(--red)!important;flex:2!important}
 #buyDlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px} #buyDlg.hidden{display:none} #buyBox{background:#0b0c0f;border:1px solid var(--line);border-top:3px solid var(--red);padding:20px 22px;width:min(360px,92vw)} #buyBox .bk{font-size:11px;letter-spacing:.24em;color:var(--dim)} #buyName{font-size:20px;font-weight:700;font-style:italic;margin:8px 0 10px;letter-spacing:.04em} #buyPrice{font-size:28px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums} #buyAfter{font-size:12px;letter-spacing:.12em;color:#c9ced6;margin-top:6px} #buyBox .bb{display:flex;gap:10px;margin-top:18px} #buyBox .bb button{flex:1;min-height:48px;font-size:14px;font-weight:700;letter-spacing:.16em;border:1.5px solid var(--line);color:#fff} #buyYes{background:var(--red);border-color:var(--red)!important}
 #cBox{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 44px);width:min(230px,44vw);text-align:right;background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0));padding:6px 10px 8px;border-right:2px solid var(--red)}
 #cScore{font-size:26px;font-weight:700;font-style:italic;letter-spacing:.04em} #cCombo{transition:opacity .3s;opacity:0;font-size:12px;letter-spacing:.14em} #cMult{font-size:20px;color:var(--red);margin-right:6px} #cPot{color:#dfe3ea}
@@ -246,7 +255,7 @@ body.portrait #garage{grid-template-columns:1fr 1fr} body.portrait #gTop,body.po
   <div id="cStunt"></div><div id="cPop"></div>
 </div>
 <div id="buyDlg" class="hidden"><div id="buyBox"><div class="bk">CONFIRM PURCHASE</div><div id="buyName"></div><div id="buyPrice"></div><div id="buyAfter"></div><div class="bb"><button id="buyNo">CANCEL</button><button id="buyYes">BUY</button></div></div></div>
-<div id="results" class="layer hidden"><div id="resBox"><h1>RESULTS</h1><div id="resBody"></div><button id="resOk">CONTINUE</button></div></div>
+<div id="results" class="layer hidden"><div id="resBox"><h1>RESULTS</h1><div id="resBody"></div><div class="resB"><button id="resOk">MENU</button><button id="resNext">NEXT ▶</button></div></div></div>
 <div id="fade"></div><div id="crashMsg">CRASHED</div>
 <div id="hud" class="layer hidden">
   <div id="hFps"></div>
@@ -374,6 +383,33 @@ const I18N = (() => {
     'standing start, 3 km (Training Park) or 5 km (Tokyo), no traffic': '停止状態からスタート、3 km（トレーニングパーク）または 5 km（東京）、交通なし'
   };
   const PHRASE = {
+    'NEXT STEP': '次にやること',
+    'START': 'スタート',
+    'RACE AGAIN': 'もう一度走る',
+    'RETRY': 'もう一度',
+    'NEXT:': '次へ：',
+    'MENU': 'メニュー',
+    'CAREER OVERVIEW': 'キャリア全体',
+    'TO REACH THE BOSS': 'ボスに挑む条件',
+    'WIN THE CHAPTER EVENTS': 'このチャプターのイベントに全勝',
+    'COMPLETE MISSIONS IN FREE RIDE': 'フリーライドでミッションを達成',
+    'BOSS NEEDS MISSIONS': 'ボス戦にはミッションが必要',
+    'COMPLETE MISSIONS': 'ミッションを達成',
+    'FREE RIDE (CAREER MODE)': 'フリーライド（キャリアモード）',
+    'MISSIONS SHOW ON SCREEN WHILE YOU RIDE': '走行中に画面にミッションが表示されます',
+    'UNLOCK TOKYO MIDNIGHT FIRST': '先にTOKYO MIDNIGHTを解放',
+    'UNLOCK TOKYO MIDNIGHT': 'TOKYO MIDNIGHTを解放',
+    'RIDE CAREER MISSIONS IN FREE RIDE TO OPEN THE MAP FOR': 'フリーライドでミッションをこなしてマップを開く：',
+    'BOSS BATTLE': 'ボスバトル',
+    'CAREER COMPLETE': 'キャリア完了',
+    'EVERY CHAPTER IS DONE': '全チャプター完了',
+    'RIDE ANY MAP': '好きなマップを走ろう',
+    'BEAT THE CHAPTER': 'ボス撃破が必要 チャプター',
+    'IN TRAFFIC': '（交通量あり）',
+    'BEAT': '目標',
+    'PTS': 'pt',
+    'CHAPTER EVENTS': 'チャプターのイベント',
+    'BOSS': 'ボス',
     'TRYING ON': '試着中', 'PARTS': 'パーツ', 'PART': 'パーツ', 'PUT BACK': '元に戻す',
     'CONFIRM PURCHASE': '購入の確認', 'BALANCE AFTER': '購入後の所持金', 'GARAGE SLOT +1': 'ガレージ枠 +1', 'WHEEL COLOUR': 'ホイール色', 'PAINT': '塗装', 'CANCEL': 'キャンセル', 'BUY': '購入する',
     'FUEL PUMP PRIMING': '燃料ポンプ作動中', 'IGNITION ON': 'イグニッションON', 'KICK START': 'キック始動', 'CRANKING': 'クランキング', 'FIRST COMBUSTION': '初爆', 'RPM FLARE': '吹け上がり', 'IDLE STABILIZING': 'アイドル安定中', 'COLD': '冷間',
@@ -3237,7 +3273,7 @@ const CAREER = (() => {
     $('resBody').innerHTML = row('TOTAL SCORE', r.score.toLocaleString('en-US'), 'score') + row('HIGHEST COMBO', '×' + r.comboMax, 'combo') + row('LONGEST WHEELIE', r.wheelieLong.toFixed(1) + ' s', 'wheelie') + row('LONGEST STOPPIE', r.stoppieLong.toFixed(1) + ' s', 'stoppie') +
       row('NEAR MISSES', r.nm + (r.pnm ? ' (' + r.pnm + ' perfect)' : ''), 'nearmiss') + row('DISTANCE', (r.dist / 1000).toFixed(2) + ' km', 'dist') + row('TOP SPEED', Math.round(r.top) + ' km/h', 'top') + (CFG.mode === 'time' ? row('TIME', (r.split[r.map === 'tokyo' ? 5 : 3] || 0) ? r.split[r.map === 'tokyo' ? 5 : 3].toFixed(2) + ' s' + (r.newRec.time ? ' <em>NEW RECORD</em>' : '') : 'not finished', '') : '') +
       row('COMPLETED MISSIONS', r.missions.length ? r.missions.join(', ') : '—', '') + row('EARNED XP', '+' + r.xp.toLocaleString('en-US') + (lvUp ? ' <em>LEVEL ' + level(S.xp) + '</em>' : ''), '') + row('EARNED MONEY', '+$' + r.cr.toLocaleString('en-US'), '') + row('RUNNING COSTS', '−$' + upk, '');
-    show('results', true); if (Object.keys(nr).length) snd('record'); if (lvUp) snd('level'); R = null; menuUI(); return true;
+    EVENTS.resultButtons(null); show('results', true); if (Object.keys(nr).length) snd('record'); if (lvUp) snd('level'); R = null; menuUI(); return true;
   }
   /* ---------- SHOP: credits buy custom parts; defaults and anything already fitted before the career existed are owned ---------- */
   const PRICE = { ecu: { st1: 800, st2: 1800 }, susp: { soft: 300, stiff: 300 }, color: 150, wheel: 100, wheelStyle: 400, screen: 200, mirrors: 150, tyre: 500, cowl: 500, finish: { racing: 600, matte: 900, stealth: 1200, mirror: 2000, carbon: 2500 }, exhaust: { short: 900, slip: 900, full: 1600, straight: 1300, ch_low: 900, ch_race: 1400, sil_short: 600, sil_long: 600 } };
@@ -3268,7 +3304,7 @@ const CAREER = (() => {
   }
   function init() { load(); if (fresh) { for (const id in CFG.custom || {}) { const c = CFG.custom[id]; for (const k in c) S.owned[id + '|' + k + '|' + c[k]] = 1; } save(); } sanitize(); // parts fitted before the career existed stay owned
     if (!playable(CFG.map)) CFG.map = 'training'; if (!['career', 'free', 'stunt', 'traffic', 'time'].includes(CFG.mode)) CFG.mode = 'career'; menuUI();
-    $('resOk').addEventListener('click', () => show('results', false)); }
+    $('resOk').addEventListener('click', () => { show('results', false); EVENTS.nextUI(); }); }
   function canStart() { if (typeof EVENTS !== 'undefined' && EVENTS.cur()) return true; if (CFG.mode === 'traffic' && !playable('tokyo')) { toast('TRAFFIC CHALLENGE NEEDS TOKYO MIDNIGHT · COMPLETE 5 MISSIONS'); return false; } return true; }
   const bankNow = () => { if (R) bank(); };
   return { save, snd, bankNow, get wasFresh() { return fresh; }, init, begin, update, crash, finish, canUse, priceOf, buyParts, sanitize, decorate, menuUI, curMap, canStart, playable, get S() { return S; }, get R() { return R; }, MIS, MAPS, level, _complete: id => complete(MIS.find(m => m.id === id)), _reset: () => { S = blank(); save(); } };
@@ -3413,7 +3449,7 @@ const EVENTS = (() => {
     CAREER.finish(true); save(); show('evHud', false);
     $('resBody').innerHTML = `<div class="rrow"><span>${TYPE[e.type]}</span><b>${e.name}</b></div><div class="rrow"><span>RESULT</span><b>${won ? '<em>WIN</em>' : why || 'LOST'}</b></div>${detail}
       <div class="rrow"><span>PRIZE</span><b>+$${pz.toLocaleString('en-US')}${won && !first ? ' (repeat win)' : ''}</b></div><div class="rrow"><span>XP</span><b>+${xp.toLocaleString('en-US')}</b></div><div class="rrow"><span>RUNNING COSTS</span><b>−$${up}</b></div>${extra ? `<div class="rrow"><span>CAREER</span><b><em>${extra}</em></b></div>` : ''}`;
-    X.result = true; setTimeout(() => { toMenu(); show('results', true); }, 1200);
+    X.result = true; const again = e.id; setTimeout(() => { toMenu(); resultButtons(won ? null : again); show('results', true); }, 1200);
     if (won) CAREER.snd(first && e.boss ? 'map' : 'mission'); else CAREER.snd('lost');
   }
   /* called from toMenu: true if an event was running (it handles its own end) */
@@ -3430,11 +3466,30 @@ const EVENTS = (() => {
   const money = () => '$' + S().cr.toLocaleString('en-US');
   function evCard(e) { const st = S().ev[e.id] || {}, open = evOpen(e), rv = e.rv ? RV[e.rv] : null;
     const what = e.type === 'race' || e.type === 'drag' ? (e.dist >= 1000 ? e.dist / 1000 + ' km' : e.dist + ' m') + ' vs ' + rv.n + ' (' + bikeById(rv.b).name + ')' : e.type === 'stunt' ? e.time + ' s · beat ' + rv.n + ' ' + rv.stunt.toLocaleString('en-US') + ' pts' : 'survive ' + e.time + ' s in traffic';
-    return `<div class="card ev${open ? '' : ' lock'}${st.won ? ' won' : ''}" data-ev="${e.id}"><b>${e.name}</b><span>${TYPE[e.type]} · ${what} · ${e.map === 'tokyo' ? 'TOKYO MIDNIGHT' : 'TRAINING PARK'}</span><i>${st.won ? '✓ WON' : open ? '$' + e.pz.toLocaleString('en-US') : e.boss ? 'BOSS · LOCKED' : 'LOCKED'}</i></div>`; }
+    const why = open ? '' : e.boss && chOpen(e.ch) ? 'WIN THE CHAPTER EVENTS + ' + CH[e.ch - 1].mis + ' MISSIONS' : chOpen(e.ch) ? 'UNLOCK TOKYO MIDNIGHT FIRST' : 'BEAT THE CHAPTER ' + (e.ch - 1) + ' BOSS';
+    return `<div class="card ev${open ? '' : ' lock'}${st.won ? ' won' : ''}" data-ev="${e.id}"><b>${e.boss && !/^BOSS/.test(e.name) ? 'BOSS · ' : ''}${e.name}</b><span>${TYPE[e.type]} · ${what} · ${e.map === 'tokyo' ? 'TOKYO MIDNIGHT' : 'TRAINING PARK'}</span>${open ? `<em class="go">${st.won ? '✓ WON · RACE AGAIN ▶' : 'START ▶ · PRIZE $' + e.pz.toLocaleString('en-US')}</em>` : `<em class="why">🔒 ${why}</em>`}</div>`; }
+  /* ---------- "what do I do next": one clear action, shown on the main menu and after every result ---------- */
+  function nextStep() {
+    const s = S(), c = Math.min(s.ch || 1, CH.length), C = CH[c - 1], mis = Object.keys(s.done).length;
+    const ev = C.ev.find(e => !(s.ev[e.id] && s.ev[e.id].won) && evOpen(e));
+    if (ev) return { tag: 'CHAPTER ' + c + ' · ' + TYPE[ev.type], title: ev.name, sub: what(ev) + ' · PRIZE $' + ev.pz.toLocaleString('en-US'), go: () => start(ev.id) };
+    if (C.ev.some(e => !(s.ev[e.id] && s.ev[e.id].won))) { const e = C.ev.find(e => !(s.ev[e.id] && s.ev[e.id].won)); return { tag: 'CHAPTER ' + c, title: 'UNLOCK TOKYO MIDNIGHT', sub: 'RIDE CAREER MISSIONS IN FREE RIDE TO OPEN THE MAP FOR ' + e.name, go: missions }; }
+    if (!(s.ev[C.boss.id] && s.ev[C.boss.id].won)) {
+      if (mis < C.mis) return { tag: 'CHAPTER ' + c + ' · BOSS NEEDS MISSIONS', title: 'COMPLETE MISSIONS ' + mis + ' / ' + C.mis, sub: 'FREE RIDE (CAREER MODE) · MISSIONS SHOW ON SCREEN WHILE YOU RIDE', go: missions };
+      if (evOpen(C.boss)) return { tag: 'CHAPTER ' + c + ' · BOSS BATTLE', title: C.boss.name, sub: what(C.boss) + ' · PRIZE $' + C.boss.pz.toLocaleString('en-US'), go: () => start(C.boss.id), boss: true };
+    }
+    return { tag: 'CAREER COMPLETE', title: 'FREE RIDE', sub: 'EVERY CHAPTER IS DONE · RIDE ANY MAP', go: () => { CFG.mode = 'free'; saveCfg(); startRide(); } };
+  }
+  function missions() { CFG.mode = 'career'; saveCfg(); startRide(); }
+  function what(e) { const rv = e.rv ? RV[e.rv] : null; return e.type === 'race' || e.type === 'drag' ? (e.dist >= 1000 ? e.dist / 1000 + ' KM' : e.dist + ' M') + ' VS ' + rv.n : e.type === 'stunt' ? e.time + ' S · BEAT ' + rv.stunt.toLocaleString('en-US') + ' PTS' : 'SURVIVE ' + e.time + ' S IN TRAFFIC'; }
+  function nextUI() { const n = nextStep(), el = $('nextBox'); if (!el) return n;
+    el.innerHTML = `<i>NEXT STEP · ${n.tag}</i><b>${n.title}</b><span>${n.sub}</span><em>▶ START</em>`; el.classList.toggle('boss', !!n.boss); el.onclick = () => { audio.resume(); nextStep().go(); }; return n; }
   function ui() {
     const s = S(), c = Math.min(s.ch || 1, CH.length), C = CH[c - 1], nx = [...C.ev, C.boss].find(e => !(s.ev[e.id] && s.ev[e.id].won)), mis = Object.keys(s.done).length;
     $('contBody').innerHTML = `<div class="rrow"><span>CHAPTER ${c} / ${CH.length}</span><b>${C.n}</b></div><div class="rrow"><span>MONEY</span><b>${money()}</b></div><div class="rrow"><span>BIKE</span><b>${bike.def.name}</b></div>
-      <div class="rrow"><span>MISSIONS FOR THE BOSS</span><b>${Math.min(mis, C.mis)} / ${C.mis}</b></div>${nx ? '<h3>NEXT</h3>' + evCard(nx) : '<div class="keys">Chapter complete.</div>'}${nx && !evOpen(nx) && nx.boss ? '<div class="keys">Missions count in FREE RIDE with the CAREER missions mode.</div>' : ''}`;
+      <h3>TO REACH THE BOSS</h3><div class="chk${C.ev.every(e => s.ev[e.id] && s.ev[e.id].won) ? ' ok' : ''}">WIN THE CHAPTER EVENTS · ${C.ev.filter(e => s.ev[e.id] && s.ev[e.id].won).length} / ${C.ev.length}</div><div class="chk${mis >= C.mis ? ' ok' : ''}">COMPLETE MISSIONS IN FREE RIDE · ${Math.min(mis, C.mis)} / ${C.mis}</div>
+      <h3>CHAPTER ${c} EVENTS</h3>${[...C.ev, C.boss].map(evCard).join('')}`;
+    nextUI();
     $('evList').innerHTML = CH.map((C2, i) => `<h3 class="${chOpen(i + 1) ? '' : 'dim'}">CHAPTER ${i + 1} · ${C2.n}${chOpen(i + 1) ? '' : ' · LOCKED'}</h3>` + (chOpen(i + 1) ? [...C2.ev, C2.boss].map(evCard).join('') : '')).join('');
     $('mktHead').innerHTML = `<span>MONEY<b>${money()}</b></span><span>SLOTS<b>${Object.keys(s.bikes).length} / ${s.slots}</b></span>`;
     $('mktList').innerHTML = BIKES.slice().sort((a, b) => (BCH[a.id] || 1) - (BCH[b.id] || 1) || price(a.id) - price(b.id)).map(d => { const o = owns(d.id), lk = (BCH[d.id] || 1) > (s.ch || 1), afford = s.cr >= price(d.id);
@@ -3445,7 +3500,8 @@ const EVENTS = (() => {
   }
   function init() { const s = S(); if (!s.bikes || typeof s.bikes !== 'object') { s.bikes = { rl250: { km: 0, wins: 0 } }; if (!CAREER.wasFresh) { const b = bikeById(CFG.bike).id; s.bikes[b] = s.bikes[b] || { km: 0, wins: 0 }; s.cr = Math.max(s.cr, 1000); } else { s.cr = Math.max(s.cr, 1000); CFG.bike = 'rl250'; } }
     if (!s.ev || typeof s.ev !== 'object') s.ev = {}; if (!(s.ch >= 1)) s.ch = 1; if (!(s.slots >= 2)) s.slots = Math.max(3, Object.keys(s.bikes).length); if (!owns(CFG.bike)) CFG.bike = Object.keys(s.bikes)[0]; save(); }
-  return { init, ui, start, stepAI, placeAI, update, hold, cur, onQuit, crashed, owns, buy, sell, expand, price, sellPrice, slotPrice, SLOT_MAX, upkeep, CH, ALL, RV, _ownAll: () => { for (const d of BIKES) S().bikes[d.id] = S().bikes[d.id] || { km: 0 }; S().slots = 99; } };
+  function resultButtons(retryId) { const n = nextStep(); $('resNext').textContent = retryId ? 'RETRY ▶' : 'NEXT: ' + n.title + ' ▶'; $('resNext').onclick = () => { show('results', false); retryId ? start(retryId) : nextStep().go(); }; }
+  return { nextStep, nextUI, resultButtons, init, ui, start, stepAI, placeAI, update, hold, cur, onQuit, crashed, owns, buy, sell, expand, price, sellPrice, slotPrice, SLOT_MAX, upkeep, CH, ALL, RV, _ownAll: () => { for (const d of BIKES) S().bikes[d.id] = S().bikes[d.id] || { km: 0 }; S().slots = 99; } };
 })();
 
 /* ===================== TRAFFIC ===================== */
