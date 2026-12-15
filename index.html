@@ -189,7 +189,8 @@ body.ja #menuList button,body.ja .panel h2,body.ja .row span,body.ja .opt button
 body.touch #evLine{top:calc(max(12px,env(safe-area-inset-top)) + 4px);left:auto;right:max(70px,env(safe-area-inset-right));transform:none} body.portrait #evLine{top:calc(max(12px,env(safe-area-inset-top)) + 100px);left:50%;right:auto;transform:translateX(-50%);white-space:normal;width:90vw}
 #menuList button.hero{color:#fff;font-size:26px;font-weight:700;border-color:var(--red);margin-bottom:6px} .rideB,.buyB{display:block;width:100%;padding:10px;margin:8px 0;background:var(--red);color:#fff;font-weight:700;letter-spacing:.3em} .buyB{width:auto;padding:7px 14px;margin:0;font-size:11px;letter-spacing:.2em}
 .own{display:flex;gap:6px;align-items:stretch} .own .brow{flex:1} .sellB{font-size:10px;letter-spacing:.12em;border:1px solid var(--line);padding:0 8px;color:var(--dim)} .card.ev.won{border-color:rgba(225,6,0,.5)} .card.ev.won i{color:var(--red)} #pCont h3,#pEv h3{font-size:12px;letter-spacing:.24em;margin:14px 0 6px;color:#dfe3ea} #pEv h3.dim{color:var(--dim)}
-.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:8px 10px;margin-top:6px} .mrow b{display:block;font-size:13px;letter-spacing:.12em} .mrow span{display:block;font-size:10px;color:#c9ced6;margin-top:2px} .mrow i{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--dim);white-space:nowrap} .mrow.own{border-color:rgba(225,6,0,.5)} .mrow.own i{color:var(--red)} .mrow.lock{opacity:.45} #cBox{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 44px);width:min(230px,44vw);text-align:right;background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0));padding:6px 10px 8px;border-right:2px solid var(--red)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:8px 10px;margin-top:6px} .mrow b{display:block;font-size:13px;letter-spacing:.12em} .mrow span{display:block;font-size:10px;color:#c9ced6;margin-top:2px} .mrow i{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--dim);white-space:nowrap} .mrow.own{border-color:rgba(225,6,0,.5)} .mrow.own i{color:var(--red)} .mrow.lock{opacity:.45} #buyDlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px} #buyDlg.hidden{display:none} #buyBox{background:#0b0c0f;border:1px solid var(--line);border-top:3px solid var(--red);padding:20px 22px;width:min(360px,92vw)} #buyBox .bk{font-size:11px;letter-spacing:.24em;color:var(--dim)} #buyName{font-size:20px;font-weight:700;font-style:italic;margin:8px 0 10px;letter-spacing:.04em} #buyPrice{font-size:28px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums} #buyAfter{font-size:12px;letter-spacing:.12em;color:#c9ced6;margin-top:6px} #buyBox .bb{display:flex;gap:10px;margin-top:18px} #buyBox .bb button{flex:1;min-height:48px;font-size:14px;font-weight:700;letter-spacing:.16em;border:1.5px solid var(--line);color:#fff} #buyYes{background:var(--red);border-color:var(--red)!important}
+#cBox{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 44px);width:min(230px,44vw);text-align:right;background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0));padding:6px 10px 8px;border-right:2px solid var(--red)}
 #cScore{font-size:26px;font-weight:700;font-style:italic;letter-spacing:.04em} #cCombo{transition:opacity .3s;opacity:0;font-size:12px;letter-spacing:.14em} #cMult{font-size:20px;color:var(--red);margin-right:6px} #cPot{color:#dfe3ea}
 .cbar{height:3px;background:rgba(255,255,255,.14);margin-top:3px;overflow:hidden} .cbar u{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0)} #cMis .cbar u{background:#dfe3ea}
 #cNm{font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:3px;min-height:12px} #cMis{margin-top:5px;font-size:10px;letter-spacing:.1em;color:#c9ced6;line-height:1.35}
@@ -243,6 +244,7 @@ body.portrait #garage{grid-template-columns:1fr 1fr} body.portrait #gTop,body.po
   <div id="cBox"><div id="cScore">0</div><div id="cCombo"><b id="cMult">×1</b><span id="cPot"></span><div class="cbar"><u id="cBar"></u></div></div><div id="cNm"></div><div id="cMis"><span id="cMisN"></span><div class="cbar"><u id="cMisB"></u></div></div></div>
   <div id="cStunt"></div><div id="cPop"></div>
 </div>
+<div id="buyDlg" class="hidden"><div id="buyBox"><div class="bk">CONFIRM PURCHASE</div><div id="buyName"></div><div id="buyPrice"></div><div id="buyAfter"></div><div class="bb"><button id="buyNo">CANCEL</button><button id="buyYes">BUY</button></div></div></div>
 <div id="results" class="layer hidden"><div id="resBox"><h1>RESULTS</h1><div id="resBody"></div><button id="resOk">CONTINUE</button></div></div>
 <div id="fade"></div><div id="crashMsg">CRASHED</div>
 <div id="hud" class="layer hidden">
@@ -371,6 +373,7 @@ const I18N = (() => {
     'standing start, 3 km (Training Park) or 5 km (Tokyo), no traffic': '停止状態からスタート、3 km（トレーニングパーク）または 5 km（東京）、交通なし'
   };
   const PHRASE = {
+    'CONFIRM PURCHASE': '購入の確認', 'BALANCE AFTER': '購入後の所持金', 'GARAGE SLOT +1': 'ガレージ枠 +1', 'WHEEL COLOUR': 'ホイール色', 'PAINT': '塗装', 'CANCEL': 'キャンセル', 'BUY': '購入する',
     'FUEL PUMP PRIMING': '燃料ポンプ作動中', 'IGNITION ON': 'イグニッションON', 'KICK START': 'キック始動', 'CRANKING': 'クランキング', 'FIRST COMBUSTION': '初爆', 'RPM FLARE': '吹け上がり', 'IDLE STABILIZING': 'アイドル安定中', 'COLD': '冷間',
     'HARD IGNITION CUT': '点火カット（ハード）', 'FUEL CUT': '燃料カット', 'SOFT LIMITER': 'ソフトリミッター', 'PROGRESSIVE LIMITER': 'プログレッシブリミッター', 'STRAIGHT PIPE': 'ストレートパイプ',
     'CONTINUE CAREER': 'キャリアを続ける', 'EVENTS': 'イベント', 'WORLD MAP': 'ワールドマップ', 'MY GARAGE': 'マイガレージ', 'BIKE MARKET': 'バイクマーケット', 'CUSTOM SHOP': 'カスタムショップ', 'FREE RIDE': 'フリーライド',
@@ -3237,8 +3240,10 @@ const CAREER = (() => {
   const PRICE = { ecu: { st1: 800, st2: 1800 }, susp: { soft: 300, stiff: 300 }, color: 150, wheel: 100, wheelStyle: 400, screen: 200, mirrors: 150, tyre: 500, cowl: 500, finish: { racing: 600, matte: 900, stealth: 1200, mirror: 2000, carbon: 2500 }, exhaust: { short: 900, slip: 900, full: 1600, straight: 1300, ch_low: 900, ch_race: 1400, sil_short: 600, sil_long: 600 } };
   const price = (k, v) => { const p = PRICE[k]; return p == null ? 0 : typeof p === 'number' ? p : (p[v] || 0); };
   const owns = (d, k, v) => price(k, v) === 0 || defaultCustom(d)[k] === v || !!S.owned[d.id + '|' + k + '|' + v];
-  function canUse(k, v) { const d = bikeById(CFG.bike); if (owns(d, k, v)) return true; const p = price(k, v); if (S.cr < p) { toast('NOT ENOUGH MONEY · $' + p.toLocaleString('en-US') + ' NEEDED, YOU HAVE $' + S.cr.toLocaleString('en-US')); return false; }
-    S.cr -= p; S.owned[d.id + '|' + k + '|' + v] = 1; save(); toast('PURCHASED · −$' + p.toLocaleString('en-US')); snd('point'); return true; }
+  function canUse(k, v, then) { const d = bikeById(CFG.bike); if (owns(d, k, v)) return true; const p = price(k, v); if (S.cr < p) { toast('NOT ENOUGH MONEY · $' + p.toLocaleString('en-US') + ' NEEDED, YOU HAVE $' + S.cr.toLocaleString('en-US')); return false; }
+    const btn = document.querySelector('#gCusB button[data-k="' + k + '"][data-v="' + v + '"]'), lab = { color: 'PAINT', wheel: 'WHEEL COLOUR' }[k], nm = d.name + ' · ' + (lab || (btn ? btn.childNodes[0].textContent.trim() : String(v).toUpperCase()));
+    confirmBuy(nm, p, S.cr, () => { if (S.cr < p || owns(d, k, v)) return; S.cr -= p; S.owned[d.id + '|' + k + '|' + v] = 1; save(); toast('PURCHASED · −$' + p.toLocaleString('en-US')); snd('point'); if (then) then(); });
+    return false; }
   function decorate() { const d = bikeById(CFG.bike); document.querySelectorAll('#gCusB button[data-k]').forEach(b => { let v = b.dataset.v; if (b.dataset.k === 'color' || b.dataset.k === 'wheel') v = parseInt(v, 10); if (!owns(d, b.dataset.k, v)) { b.dataset.pr = price(b.dataset.k, v); b.title = (b.title ? b.title + ' · ' : '') + '$' + b.dataset.pr; } });
     const t = $('gTag'); if (t) t.textContent += ' · $' + S.cr.toLocaleString('en-US'); }
   /* ---------- menus ---------- */
@@ -3411,10 +3416,11 @@ const EVENTS = (() => {
   function cleanup() { if (RBK) { scene.remove(RBK.root); RBK.dispose(); RBK = null; } X = null; show('evHud', false); }
   /* ---------- bikes: buy, sell, select ---------- */
   function buy(id) { const s = S(); if (owns(id)) return; if ((BCH[id] || 1) > (s.ch || 1)) return toast('UNLOCKS IN CHAPTER ' + BCH[id]); if (Object.keys(s.bikes).length >= s.slots) return toast('GARAGE FULL · EXPAND IT OR SELL A BIKE');
-    if (s.cr < price(id)) return toast('NOT ENOUGH MONEY · $' + price(id).toLocaleString('en-US')); s.cr -= price(id); s.bikes[id] = { km: 0, wins: 0, t: Date.now() }; save(); CAREER.snd('mission'); toast('PURCHASED · ' + bikeById(id).name); ui(); }
+    if (s.cr < price(id)) return toast('NOT ENOUGH MONEY · $' + price(id).toLocaleString('en-US'));
+    confirmBuy(bikeById(id).name, price(id), s.cr, () => { if (owns(id) || s.cr < price(id)) return; s.cr -= price(id); s.bikes[id] = { km: 0, wins: 0, t: Date.now() }; save(); CAREER.snd('mission'); toast('PURCHASED · ' + bikeById(id).name); ui(); bikeListUI(); }); }
   function sell(id) { const s = S(); if (!owns(id)) return; if (Object.keys(s.bikes).length <= 1) return toast('YOU NEED AT LEAST ONE BIKE'); s.cr += sellPrice(id); delete s.bikes[id]; save(); toast('SOLD · +$' + sellPrice(id).toLocaleString('en-US'));
     if (CFG.bike === id) selectBike(Object.keys(s.bikes)[0]); ui(); bikeListUI(); }
-  function expand() { const s = S(); if (s.slots >= SLOT_MAX) return; const p = slotPrice(s.slots); if (s.cr < p) return toast('NOT ENOUGH MONEY · $' + p.toLocaleString('en-US')); s.cr -= p; s.slots++; save(); toast('GARAGE EXPANDED · ' + s.slots + ' SLOTS'); bikeListUI(); ui(); }
+  function expand() { const s = S(); if (s.slots >= SLOT_MAX) return; const p = slotPrice(s.slots); if (s.cr < p) return toast('NOT ENOUGH MONEY · $' + p.toLocaleString('en-US')); confirmBuy('GARAGE SLOT +1', p, s.cr, () => { if (s.cr < p || s.slots >= SLOT_MAX) return; s.cr -= p; s.slots++; save(); toast('GARAGE EXPANDED · ' + s.slots + ' SLOTS'); bikeListUI(); ui(); }); }
   /* ---------- menus ---------- */
   const money = () => '$' + S().cr.toLocaleString('en-US');
   function evCard(e) { const st = S().ev[e.id] || {}, open = evOpen(e), rv = e.rv ? RV[e.rv] : null;
@@ -3703,6 +3709,13 @@ function resetBike() {
   for (const c of traffic.cars) if (c.dir > 0 && Math.abs(c.s - bike.s) < 30 && Math.abs(c.d - lane) < 2) c.s += 60;
 }
 let toastT = 0;
+/* every purchase asks first: what it is, the price, and what is left afterwards; nothing is spent until BUY is pressed */
+function confirmBuy(name, price, have, onYes) {
+  $('buyName').textContent = name; $('buyPrice').textContent = '$' + price.toLocaleString('en-US'); $('buyAfter').textContent = 'BALANCE AFTER $' + (have - price).toLocaleString('en-US');
+  const d = $('buyDlg'), close = () => { d.classList.add('hidden'); $('buyYes').onclick = $('buyNo').onclick = d.onclick = null; };
+  $('buyYes').onclick = e => { e.stopPropagation(); close(); onYes(); }; $('buyNo').onclick = e => { e.stopPropagation(); close(); }; d.onclick = e => { if (e.target === d) close(); };
+  d.classList.remove('hidden');
+}
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 
 /* ---------- simulation step ---------- */
@@ -4051,7 +4064,7 @@ function selectBike(id) {
   applyBike(true); bikeListUI(); if (GM.state === 'garage') garageUI();
 }
 function setCustom(k, v) {
-  const c = curCustom(); if (c[k] === v) return; if (!CAREER.canUse(k, v)) return; c[k] = v;
+  const c = curCustom(); if (c[k] === v) return; if (!CAREER.canUse(k, v, () => setCustom(k, v))) return; c[k] = v;
   if (k === 'color') { BK.M.paint.color.setHex(v); saveCfg(); }
   else if (k === 'wheel') { BK.M.wheel.color.setHex(v); saveCfg(); }
   else applyBike(k === 'exhaust'); // geometry or sound changes: rebuild the model (and re-voice the engine for an exhaust swap)
