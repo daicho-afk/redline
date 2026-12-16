@@ -78,7 +78,7 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
 <div id="menu" class="layer hidden">
   <div id="menuLeft">
     <div>
-      <div class="logo">REDLINE<small>MOTORCYCLE SIMULATOR</small></div><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button>
+      <div class="logo">REDLINE<small>MOTORCYCLE SIMULATOR</small></div><div class="mTools"><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button><button class="muteB" aria-label="Sound on / off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       <div id="menuList">
         <button id="nextBox"></button>
         <button data-p="pCont">CAREER OVERVIEW</button>
@@ -95,26 +95,26 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
     <div id="menuFoot">TOKYO MIDNIGHT · 21 BIKES</div>
   </div>
   <div id="pBike" class="panel full hidden">
-    <div class="fhead"><button class="fback">‹ BACK</button><h2>MY GARAGE</h2><div id="bikeHead"></div><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+    <div class="fhead"><button class="fback">‹ BACK</button><h2>MY GARAGE</h2><div id="bikeHead"></div><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div>
     <div id="bikeList" class="cards"></div>
     <div class="keys">Bars are measured by running each bike through the same physics model. <b>CUSTOMIZE</b> opens the 3D custom shop with that bike.</div>
   </div>
-  <div id="pCont" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>CAREER</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div><div id="contBody"></div><div class="keys">Win events for prize money, buy and tune bikes, beat each chapter's boss to unlock the next chapter, new bikes in the market and new maps. Running costs are charged per km ridden.</div></div>
-  <div id="pEv" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>EVENTS</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div><div id="evList"></div><div class="keys">Full prize on the first win, a fifth on repeat wins, a tenth for each of the first three losses.</div></div>
-  <div id="pMarket" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>BIKE MARKET</h2><div id="mktHead"></div><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div><div id="mktList" class="cards"></div><div class="keys">Bikes sell back for 60% of the price. New bikes arrive as you progress through the chapters.</div></div>
+  <div id="pCont" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>CAREER</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div><div id="contBody"></div><div class="keys">Win events for prize money, buy and tune bikes, beat each chapter's boss to unlock the next chapter, new bikes in the market and new maps. Running costs are charged per km ridden.</div></div>
+  <div id="pEv" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>EVENTS</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div><div id="evList"></div><div class="keys">Full prize on the first win, a fifth on repeat wins, a tenth for each of the first three losses.</div></div>
+  <div id="pMarket" class="panel full hidden"><div class="fhead"><button class="fback">‹ BACK</button><h2>BIKE MARKET</h2><div id="mktHead"></div><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div><div id="mktList" class="cards"></div><div class="keys">Bikes sell back for 60% of the price. New bikes arrive as you progress through the chapters.</div></div>
   <div id="pMap" class="panel full hidden">
-    <div class="fhead"><button class="fback">‹ BACK</button><h2>WORLD MAP</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+    <div class="fhead"><button class="fback">‹ BACK</button><h2>WORLD MAP</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div>
     <div id="mapList"></div>
     <div class="keys">Maps unlock by completing different career missions. Maps marked NOT BUILT are not playable yet.</div>
   </div>
   <div id="pCar" class="panel full hidden">
-    <div class="fhead"><button class="fback">‹ BACK</button><h2>STATISTICS</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+    <div class="fhead"><button class="fback">‹ BACK</button><h2>STATISTICS</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div>
     <div id="carHead"></div>
     <div class="keys">Missions count in <b>CAREER</b> mode. Each can be completed once. Greyed missions need another bike or map.</div>
     <div id="misList"></div>
   </div>
   <div id="pMode" class="panel full hidden">
-    <div class="fhead"><button class="fback">‹ BACK</button><h2>FREE RIDE</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+    <div class="fhead"><button class="fback">‹ BACK</button><h2>FREE RIDE</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div>
     <button id="mStart" class="rideB">RIDE</button>
     <div class="row"><span>MODE</span><div class="opt" data-k="mode"><button data-v="career">CAREER</button><button data-v="free">FREE RIDE</button><button data-v="stunt">STUNT MODE</button><button data-v="traffic">TRAFFIC CHALLENGE</button><button data-v="time">TIME ATTACK</button></div></div>
     <div class="keys"><b>CAREER</b> missions, XP and map unlocks · <b>FREE RIDE</b> no goals · <b>STUNT MODE</b> Training Park, no traffic (closed road) · <b>TRAFFIC CHALLENGE</b> dense traffic on Tokyo Midnight, score by near misses · <b>TIME ATTACK</b> standing start, 3 km (Training Park) or 5 km (Tokyo), no traffic</div>
@@ -122,7 +122,7 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
     <div class="card lock"><b>NIGHT RIDE</b><span>For the daytime maps — not built yet</span><i>LOCKED</i></div>
   </div>
   <div id="pSet" class="panel full hidden">
-    <div class="fhead"><button class="fback">‹ BACK</button><h2>SETTINGS</h2><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+    <div class="fhead"><button class="fback">‹ BACK</button><h2>SETTINGS</h2><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button></div>
     <div id="setBody">
       <div class="row"><span>TRANSMISSION</span><div class="opt" data-k="trans"><button data-v="auto">AUTO</button><button data-v="manual">MANUAL</button><button data-v="clutch">CLUTCH</button></div></div>
       <div class="row"><span>AUTO BLIPPER</span><div class="opt" data-k="autoBlip"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
@@ -142,9 +142,9 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
       <div class="row"><span>VOLUME</span><div class="opt" data-k="volume"><button data-v="0.3">30</button><button data-v="0.55">55</button><button data-v="0.8">80</button><button data-v="1">100</button></div></div>
       <div class="row"><span>VALVE-SWITCH LAMP</span><div class="opt" data-k="vtecLamp"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
       <div class="row"><span>SOUND ENGINE</span><div class="opt" data-k="snd"><button data-v="realtime">REAL-TIME</button><button data-v="classic">CLASSIC</button></div></div>
-      <div class="row"><span>DEV PANEL (F3)</span><div class="opt" data-k="debug"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
+      <div class="row kb"><span>DEV PANEL (F3)</span><div class="opt" data-k="debug"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
       <div class="row"><span>FPS COUNTER</span><div class="opt" data-k="fps"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
-      <div class="keys"><b>W</b> throttle · <b>S</b> brake · <b>SPACE</b> rear brake · <b>A / D</b> lean · <b>E / Q</b> shift up / down · <b>X</b> pull up (wheelie) · <b>Z</b> weight forward (stoppie, with the front brake) · <b>SHIFT</b> clutch (clutch mode) · <b>M</b> transmission mode · <b>C</b> view · <b>L</b> headlight · <b>H</b> horn · <b>R</b> reset · <b>ESC / P</b> pause</div>
+      <div class="keys kb"><b>W</b> throttle · <b>S</b> brake · <b>SPACE</b> rear brake · <b>A / D</b> lean · <b>E / Q</b> shift up / down · <b>X</b> pull up (wheelie) · <b>Z</b> weight forward (stoppie, with the front brake) · <b>SHIFT</b> clutch (clutch mode) · <b>M</b> transmission mode · <b>C</b> view · <b>L</b> headlight · <b>H</b> horn · <b>R</b> reset · <b>ESC / P</b> pause</div>
     </div>
   </div>
 </div>
@@ -171,9 +171,18 @@ body.portrait.touch #hudTop{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}
 .fback{font-size:14px;font-weight:700;letter-spacing:.18em;padding:0 18px;min-height:46px;border:1.5px solid #fff;color:#fff;background:rgba(255,255,255,.06)} .fback:active{background:#fff;color:#000}
 #gBack{position:absolute;z-index:4;pointer-events:auto;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));min-height:46px;padding:0 18px;font-size:14px;font-weight:700;color:#fff;border:1.5px solid #fff;letter-spacing:.18em} #gBack:active{background:#fff;color:#000}
 .langT{display:inline-flex;align-items:stretch;padding:0;border:1.5px solid rgba(255,255,255,.55);background:rgba(8,8,10,.75);min-height:40px;pointer-events:auto;cursor:pointer;flex:none} .langT b{display:flex;align-items:center;padding:0 12px;font-size:13px;letter-spacing:.12em;color:#9aa1ab;font-weight:700} .langT b.on{background:#fff;color:#000}
-.fhead .langT{margin-left:auto} .fhead>div+.langT{margin-left:12px} #menuLeft .langT{margin-top:14px;align-self:flex-start} body:not(.portrait) #menuLeft .langT{position:absolute;margin:0;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))} #pauseBox .langT{margin-top:14px}
-.gLang{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
-#gTop{padding:0 120px} body.portrait #gTop{padding:0;margin-top:56px} @media (max-height:440px){#gBack{min-height:40px;padding:0 14px}}
+.fhead .langT{margin-left:auto} .fhead>div+.langT{margin-left:12px} #pauseBox .langT{margin-top:14px}
+.mTools{display:flex;gap:8px;align-items:stretch;margin-top:14px} body:not(.portrait) .mTools{position:absolute;margin:0;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+#menuLeft .mTools .langT{margin:0;position:static} .pTools{display:flex;gap:8px;justify-content:center;margin-top:14px} #pauseBox .pTools .langT{margin:0}
+.gTools{position:absolute;z-index:4;display:flex;gap:8px;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));pointer-events:auto} .gTools .langT{position:static}
+.muteB{width:44px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.55);background:rgba(8,8,10,.75);color:#fff;pointer-events:auto;flex:none} .muteB svg{width:22px;height:22px} .muteB .x{display:none} .muteB.off .x{display:inline} .muteB.off .w{display:none} .muteB.off{color:#ff5a4e;border-color:#ff5a4e}
+body.touch .kb{display:none!important}
+#tut{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:22%;display:flex;align-items:center;gap:12px;background:rgba(8,8,10,.86);border:1.5px solid #fff;border-left:5px solid var(--red);padding:10px 12px 10px 16px;max-width:min(560px,92vw);pointer-events:auto} #tut.hidden{display:none}
+#tut i{font-style:normal;font-size:11px;letter-spacing:.18em;color:#ff8b8b;white-space:nowrap} #tut b{font-size:17px;letter-spacing:.06em;line-height:1.3} #tutSkip{flex:none;min-height:38px;padding:0 12px;border:1px solid var(--line);color:#c9ced6;font-size:12px;letter-spacing:.16em}
+.tutHi{animation:tutP 1.1s ease-in-out infinite} @keyframes tutP{50%{box-shadow:0 0 0 4px rgba(255,255,255,.85),0 0 26px rgba(255,90,78,.8)}}
+@media (max-height:700px){body.portrait #menuList button{font-size:16px!important;padding:5px 0 5px 16px!important} body.portrait #nextBox{margin:2px 0 8px;padding:9px 12px 10px 14px!important} body.portrait #nextBox b{font-size:18px} body.portrait .logo{font-size:44px} body.portrait #menuFoot{display:none}}
+body.portrait #menuLeft{max-height:100%;overflow-y:auto} @media (max-height:600px){body.portrait #menuList button{font-size:14.5px!important;padding:3px 0 3px 14px!important} body.portrait .logo{font-size:36px} body.portrait .mTools{margin-top:8px} body.portrait #nextBox span{display:none}}
+#gTop{padding:0 120px} @media (max-width:780px){#gTop{padding:0!important;margin-top:56px}} @media (max-width:780px) and (max-height:430px){#gTop{margin-top:52px}} body.portrait #gTop{padding:0;margin-top:56px} @media (max-height:440px){#gBack{min-height:40px;padding:0 14px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .bc{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#121317,#0a0a0c);padding:0 0 12px;display:flex;flex-direction:column;overflow:hidden}
 .bc.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset} .bc.lock{opacity:.5}
@@ -243,7 +252,7 @@ body.photo #garage,body.photo #dbg{display:none!important}
 @media (max-width:720px),(max-height:440px){.gpan{width:210px;padding:10px 12px}#gName{font-size:20px}.gbtn{padding:8px 9px;font-size:11px;letter-spacing:.12em}#gTag{font-size:9px}}
 body.portrait #garage{grid-template-columns:1fr 1fr} body.portrait #gTop,body.portrait #gBot{grid-column:1/3} body.portrait #gSpec{grid-column:1} body.portrait #gCus{grid-column:2} body.portrait .gpan{width:auto;min-width:0;max-height:42vh} body.portrait #gSpecT{grid-template-columns:1fr} body.portrait #gSpecT dd{text-align:left;margin-bottom:5px} body.portrait #gName{font-size:17px} body.portrait #gTop{gap:6px} body.portrait #gTogS,body.portrait #gTogC{padding:8px 6px;font-size:10px} body.portrait #gViews{grid-column:1/3;grid-row:2;align-self:end}
 </style>
-<div id="garage" class="layer hidden"><button id="gBack" class="gbtn">‹ BACK</button><button class="langT gLang" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button>
+<div id="garage" class="layer hidden"><button id="gBack" class="gbtn">‹ BACK</button><div class="gTools"><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button><button class="muteB" aria-label="Sound on / off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   <div id="gTop"><button id="gTogS" class="gbtn">SPECS</button><button id="gPrev" class="gbtn">‹</button><div id="gTitle"><div id="gName"></div><div id="gTag"></div></div><button id="gNext" class="gbtn">›</button><button id="gTogC" class="gbtn">CUSTOM</button></div>
   <div id="gSpec" class="gpan"><h2>SPECIFICATION</h2><dl id="gSpecT"></dl><div id="gBars"></div></div>
   <div id="gViews"><button data-v="front" class="gbtn">FRONT</button><button data-v="side" class="gbtn">SIDE</button><button data-v="rear" class="gbtn">REAR</button><button data-v="engine" class="gbtn">ENGINE</button><button data-v="cockpit" class="gbtn">COCKPIT</button><button data-v="exhaust" class="gbtn">EXHAUST</button><button data-v="light" class="gbtn">LIGHTING</button><button data-v="photo" class="gbtn">PHOTO</button></div>
@@ -310,6 +319,7 @@ body.portrait #tRear{left:max(18px,env(safe-area-inset-left));bottom:calc(max(18
 #tPause{right:max(14px,env(safe-area-inset-right))} #tCam{right:calc(max(14px,env(safe-area-inset-right)) + 52px)} #tLight{right:calc(max(14px,env(safe-area-inset-right)) + 110px)} #tHorn{right:calc(max(14px,env(safe-area-inset-right)) + 176px)}
 #rot{display:none;position:fixed;left:50%;bottom:46%;transform:translateX(-50%);z-index:11;font-size:12px;letter-spacing:.3em;color:#c9ced6;background:rgba(0,0,0,.55);padding:8px 14px;pointer-events:none;white-space:nowrap}
 </style>
+<div id="tut" class="hidden"><i id="tutN"></i><b id="tutTxt"></b><button id="tutSkip">SKIP</button></div>
 <div id="touch" class="layer hidden">
   <div id="tSteer"><svg viewBox="0 0 236 104"><path class="chev cl" d="M44 34 26 52l18 18M66 38 52 52l14 14"/><path class="chev cr" d="M192 34l18 18-18 18M170 38l14 14-14 14"/>
     <g id="tBike" fill="none" stroke="#e8ebf0" stroke-width="2.4" stroke-linecap="round"><rect x="112" y="56" width="12" height="30" rx="6" fill="#111317"/><path d="M107 60V36M129 60V36M98 34h40M94 30l8 4M142 30l-8 4"/><circle cx="118" cy="42" r="6.5" fill="#e10600" stroke="none"/><path d="M106 24q12-8 24 0" stroke="#8d939c"/></g></svg><div id="tKnob"></div></div>
@@ -329,7 +339,7 @@ body.portrait #tRear{left:max(18px,env(safe-area-inset-left));bottom:calc(max(18
 body.portrait #pauseUI{flex-direction:column}
 </style>
 <div id="pauseUI" class="layer hidden">
-  <div id="pauseBox"><h1>PAUSED</h1><button id="bResume">RESUME</button><button id="bRestart">RESET BIKE</button><button class="setBtn">SETTINGS</button><button id="bQuit">QUIT TO MENU</button><button class="langT" aria-label="Language"><b data-l="en">EN</b><b data-l="ja">日本語</b></button></div>
+  <div id="pauseBox"><h1>PAUSED</h1><button id="bResume">RESUME</button><button id="bRestart">RESET BIKE</button><button class="setBtn">SETTINGS</button><button id="bQuit">QUIT TO MENU</button><div class="pTools"><button class="langT" aria-label="Language"><b data-l="en">English</b><b data-l="ja">日本語</b></button><button class="muteB" aria-label="Sound on / off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
   <div id="pSet2" class="panel hidden"><h2>SETTINGS</h2><button id="bSetClose">CLOSE ✕</button></div>
 </div>
 
@@ -344,6 +354,53 @@ body.portrait #pauseUI{flex-direction:column}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>if(!window.THREE){var m=document.getElementById('bootMsg');m.textContent='COULD NOT LOAD THE 3D ENGINE (three.js). CHECK YOUR CONNECTION AND RELOAD.';m.classList.add('err');}</script>
 <script>
+/* ===================== PLATFORM LAYER =====================
+   One place for everything that differs between the plain web build (Claude artifact / Vercel) and the Playgama build:
+   saving, language, device type, audio/pause requests from the host, loading progress, game_ready, interstitials, lifecycle messages.
+   Playgama build: the loader in <head> initialises the Bridge, reads the save keys with one storage.get, then starts this script
+   (window.__PG = true, window.__STORE = { key: string }). Web build: no Bridge, saves go to localStorage. */
+const STORE = (() => {
+  const PG = !!(window.__PG && window.bridge), mem = window.__STORE || {}; let pend = {}, timer = 0;
+  const flush = () => { timer = 0; const ks = Object.keys(pend); if (!ks.length) return; const vs = ks.map(k => pend[k]); pend = {}; try { bridge.storage.set(ks, vs).catch(() => { }); } catch (e) { } };
+  return {
+    keys: ['redline.cfg', 'redline.career'],
+    get(k) { if (PG) return mem[k] == null ? null : mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
+    /* writes are collected for a moment and sent in one call: saves happen on progress, purchases and settings, never per frame */
+    set(k, v) { if (PG) { if (mem[k] === v) return; mem[k] = v; pend[k] = v; if (!timer) timer = setTimeout(flush, 700); return; } try { localStorage.setItem(k, v); } catch (e) { } },
+    flush,
+  };
+})();
+const PLAT = (() => {
+  const B = window.__PG && window.bridge ? window.bridge : null;
+  const P = {
+    pg: !!B, audioOK: true, hostPaused: false, hidden: false,
+    lang() { if (!B) return null; const l = String(B.platform.language || 'en').toLowerCase(); return /^ja/.test(l) ? 'ja' : 'en'; },
+    touch() { if (!B) return null; const t = B.device && B.device.type; return t === 'mobile' || t === 'tablet'; },
+    progress(p) { if (B) try { B.setGameLoadingProgress(Math.max(0, Math.min(100, Math.round(p)))); } catch (e) { } },
+    ready() { if (B && !P._ready) { P._ready = true; try { B.platform.sendMessage('game_ready'); } catch (e) { } } },
+    msg(m, o) { if (B) try { o ? B.platform.sendMessage(m, o) : B.platform.sendMessage(m); } catch (e) { } },
+    /* interstitials only at natural pauses (back to the menu after a ride); the Bridge decides how often */
+    inter(place) { if (B) try { if (B.advertisement.isInterstitialSupported) B.advertisement.showInterstitial(place); } catch (e) { } },
+    silent() { return !P.audioOK || P.hostPaused || P.hidden || !!(typeof CFG !== 'undefined' && CFG.mute); },
+    apply() {
+      if (typeof audio !== 'undefined' && audio && audio.setVolume) audio.setVolume(audio.vol);
+      if ((P.hostPaused || P.hidden) && typeof GM !== 'undefined' && GM.state === 'ride' && typeof pause === 'function') pause(true);
+      document.querySelectorAll('.muteB').forEach(b => b.classList.toggle('off', !!(typeof CFG !== 'undefined' && CFG.mute)));
+    },
+    init() {
+      document.addEventListener('visibilitychange', () => { P.hidden = document.hidden; P.apply(); });
+      if (!B) return;
+      try { P.audioOK = B.platform.isAudioEnabled !== false; } catch (e) { }
+      try { if (B.advertisement.interstitialState === 'opened') P.hostPaused = true; } catch (e) { }
+      try {
+        B.platform.on(B.EVENT_NAME.AUDIO_STATE_CHANGED, on => { P.audioOK = !!on; P.apply(); });
+        B.platform.on(B.EVENT_NAME.PAUSE_STATE_CHANGED, p => { P.hostPaused = !!p; P.apply(); });
+      } catch (e) { }
+    },
+  };
+  return P;
+})();
+
 /* ===================== LANGUAGE: English / 日本語 =====================
    The UI is written in English. In Japanese mode every text node on the page is translated as it appears (a MutationObserver
    catches menus, HUD, toasts and results as the game writes them). EXACT entries only match a whole text; PHRASE entries match
@@ -384,6 +441,14 @@ const I18N = (() => {
     'standing start, 3 km (Training Park) or 5 km (Tokyo), no traffic': '停止状態からスタート、3 km（トレーニングパーク）または 5 km（東京）、交通なし'
   };
   const PHRASE = {
+    'HOLD GAS (RIGHT) TO ACCELERATE': '右のアクセルを押し続けて加速',
+    'HOLD W TO ACCELERATE': 'Wキーを押し続けて加速',
+    'SLIDE YOUR THUMB ON THE LEAN PAD (LEFT) TO TURN': '左のパッドで親指を左右に動かして曲がる',
+    'A / D TO LEAN AND TURN': 'A / D キーで車体を傾けて曲がる',
+    'HOLD BRAKE TO SLOW DOWN': 'ブレーキを押して減速',
+    'HOLD S TO BRAKE': 'Sキーを押してブレーキ',
+    'GOOD · NOW RIDE · THE GOAL IS SHOWN AT THE TOP': 'OK！ 目標は画面上に表示されます',
+    'SKIP': 'スキップ',
     'NEXT STEP': '次にやること',
     'START': 'スタート',
     'RACE AGAIN': 'もう一度走る',
@@ -537,16 +602,16 @@ const sfTq = k => ({ tq2: [[0, 16], [2000, 26], [4000, 31], [5500, 33], [6300, 3
 const sfBase = { est: true, cc: 399, cyl: 4, layout: 'Inline-4 DOHC, 2 / 4-valve switching', firing: '180° even', redline: 12500, idle: 1300, primary: 2.171, gears: [3.307, 2.294, 1.75, 1.421, 1.24, 1.13], final: 2.933, wheelR: 0.305, inertia: 0.016, wb: 1.41, cgH: 0.62, cgB: 0.69, brakeF: 7.6, brakeR: 3.0, tc: false, qs: false, maxLean: 48, leanResp: 1.2, susp: 1.5, rake: 25.1, trail: 90, stab: 0.12, blip: 0.16, shiftT: 0.3 };
 const sfStyle = o => Object.assign({ kind: 'classic', wb: 1.41, R: [0.305, 0.305], tw: [0.055, 0.08], rim: [0.215, 0.205], light: 'round', frame: 0x101012, exh: 'side', dash: 'dials', wheelStyle: 'star' }, o);
 BIKES.push(
-  Object.assign({}, sfBase, { id: 'sf400s2', name: 'SF-400 SPEC II', tag: '400 VTEC NAKED · REAL-MODEL REFERENCE', ref: 'NC39 generation, 2002-03', real: true, kw: 39, kwRpm: 11000, nm: 38, nmRpm: 9500, mass: 189, CdA: 0.47, abs: false,
+  Object.assign({}, sfBase, { id: 'sf400s2', name: 'SF-400 SPEC II', tag: '400 V-SWITCH NAKED · CLASSIC STYLE', ref: 'early-2000s style', real: true, kw: 39, kwRpm: 11000, nm: 38, nmRpm: 9500, mass: 189, CdA: 0.47, abs: false,
     vtec: Object.assign({ on: 6300, hys: 280 }, sfTq(1)), tq: sfTq(1).tq4, snd: SF_SND, style: sfStyle({}), color: 0xb50e18, wheel: 0xa9adb3 }),
-  Object.assign({}, sfBase, { id: 'sf400r', name: 'SF-400 REVO', tag: '400 VTEC NAKED · REAL-MODEL REFERENCE', ref: 'NC42 generation, 2008+', real: true, kw: 41, kwRpm: 11000, nm: 39, nmRpm: 9500, mass: 198, CdA: 0.47, abs: true,
+  Object.assign({}, sfBase, { id: 'sf400r', name: 'SF-400 REVO', tag: '400 V-SWITCH NAKED · CLASSIC STYLE', ref: 'late-2000s style', real: true, kw: 41, kwRpm: 11000, nm: 39, nmRpm: 9500, mass: 198, CdA: 0.47, abs: true,
     vtec: Object.assign({ on: 6300, part: 6750, thr: 0.85, top: 6750, hys: 280 }, sfTq(1.04)), tq: sfTq(1.04).tq4, snd: Object.assign({}, SF_SND, { dC: 0.0068, int: { f1: [520, 760], howl: [0.45, 0.75], nz: 0.5 } }), style: sfStyle({}), color: 0x0c3c9c, wheel: 0x0a0a0b }),
-  Object.assign({}, sfBase, { id: 'sf400gt', name: 'SF-400 REVO HALF-FAIRING', tag: '400 VTEC HALF-FAIRED · REAL-MODEL REFERENCE', ref: 'NC42 generation, half-fairing version', real: true, kw: 41, kwRpm: 11000, nm: 39, nmRpm: 9500, mass: 204, CdA: 0.41, abs: true, leanResp: 1.12, stab: 0.18,
+  Object.assign({}, sfBase, { id: 'sf400gt', name: 'SF-400 REVO HALF-FAIRING', tag: '400 V-SWITCH HALF-FAIRED · CLASSIC STYLE', ref: 'late-2000s style, half fairing', real: true, kw: 41, kwRpm: 11000, nm: 39, nmRpm: 9500, mass: 204, CdA: 0.41, abs: true, leanResp: 1.12, stab: 0.18,
     vtec: Object.assign({ on: 6300, part: 6750, thr: 0.85, top: 6750, hys: 280 }, sfTq(1.04)), tq: sfTq(1.04).tq4, snd: Object.assign({}, SF_SND, { dC: 0.0068 }), style: sfStyle({ half: true }), color: 0xe6e6e8, wheel: 0xa8842c }),
-  Object.assign({}, sfBase, { id: 'sf900v', name: 'SF-900 V', tag: '900 VTEC NAKED · FICTIONAL', ref: 'fictional', real: false, cc: 899, kw: 81, kwRpm: 10000, nm: 88, nmRpm: 7500, redline: 11500, idle: 1200, mass: 228, CdA: 0.52, abs: true, primary: 1.52, gears: [2.769, 1.941, 1.5, 1.24, 1.074, 0.964], final: 2.69, wheelR: 0.317, inertia: 0.03, wb: 1.46, leanResp: 1.02, maxLean: 47, brakeF: 8.0, stab: 0.2, blip: 0.15,
+  Object.assign({}, sfBase, { id: 'sf900v', name: 'SF-900 V', tag: '900 V-SWITCH NAKED · FICTIONAL', ref: 'fictional', real: false, cc: 899, kw: 81, kwRpm: 10000, nm: 88, nmRpm: 7500, redline: 11500, idle: 1200, mass: 228, CdA: 0.52, abs: true, primary: 1.52, gears: [2.769, 1.941, 1.5, 1.24, 1.074, 0.964], final: 2.69, wheelR: 0.317, inertia: 0.03, wb: 1.46, leanResp: 1.02, maxLean: 47, brakeF: 8.0, stab: 0.2, blip: 0.15,
     vtec: { on: 6000, part: 6400, thr: 0.8, hys: 260, tq2: [[0, 38], [2000, 62], [4000, 76], [5200, 80], [6000, 79], [7500, 68], [9000, 52], [11000, 32], [12000, 20]], tq4: [[0, 32], [2000, 54], [4000, 68], [6000, 79], [7500, 88], [9000, 83], [10000, 77.5], [11000, 68], [11500, 60], [12000, 36]] }, tq: [[0, 32], [2000, 54], [4000, 68], [6000, 79], [7500, 88], [9000, 83], [10000, 77.5], [11000, 68], [11500, 60], [12000, 36]],
     snd: Object.assign({}, SF_SND, { eq: [0, 2], dA: 0.0029, dB: 0.0034, dC: 0.0074, pwMax: 0.002, lowF: [280, 700], bodyF: 430, start: 1 }), style: sfStyle({ wb: 1.46, R: [0.317, 0.317], tw: [0.058, 0.09] }), color: 0x0b0b0d, wheel: 0xa8842c }),
-  Object.assign({}, sfBase, { id: 'sf1300v', name: 'SF-1300 V', tag: '1300 VTEC NAKED · FICTIONAL', ref: 'fictional', real: false, cc: 1284, kw: 95, kwRpm: 8500, nm: 122, nmRpm: 6000, redline: 9500, idle: 1100, mass: 268, CdA: 0.56, abs: true, primary: 1.652, gears: [3.083, 2.062, 1.545, 1.272, 1.13, 1.0], final: 2.167, wheelR: 0.32, inertia: 0.045, wb: 1.52, cgH: 0.6, cgB: 0.72, leanResp: 0.85, maxLean: 45, brakeF: 8.0, susp: 1.6, rake: 25, trail: 99, stab: 0.28, blip: 0.18,
+  Object.assign({}, sfBase, { id: 'sf1300v', name: 'SF-1300 V', tag: '1300 V-SWITCH NAKED · FICTIONAL', ref: 'fictional', real: false, cc: 1284, kw: 95, kwRpm: 8500, nm: 122, nmRpm: 6000, redline: 9500, idle: 1100, mass: 268, CdA: 0.56, abs: true, primary: 1.652, gears: [3.083, 2.062, 1.545, 1.272, 1.13, 1.0], final: 2.167, wheelR: 0.32, inertia: 0.045, wb: 1.52, cgH: 0.6, cgB: 0.72, leanResp: 0.85, maxLean: 45, brakeF: 8.0, susp: 1.6, rake: 25, trail: 99, stab: 0.28, blip: 0.18,
     vtec: { on: 5200, part: 5600, thr: 0.8, hys: 240, tq2: [[0, 62], [1500, 96], [3000, 112], [4500, 116], [5200, 114], [6500, 98], [8000, 74], [9500, 48], [10000, 30]], tq4: [[0, 54], [1500, 84], [3000, 100], [5200, 114], [6000, 122], [7000, 118], [8500, 106.7], [9500, 92], [10000, 55]] }, tq: [[0, 54], [1500, 84], [3000, 100], [5200, 114], [6000, 122], [7000, 118], [8500, 106.7], [9500, 92], [10000, 55]],
     snd: Object.assign({}, SF_SND, { eq: [2, 1], dA: 0.0034, dB: 0.004, dC: 0.0088, pwMax: 0.0024, pw: 0.33, lowF: [240, 600], bodyF: 370, drive: [2.0, 1.25], int: { f1: [420, 620], lo: 160, howl: [0.45, 0.75], nz: 0.5 }, start: 0.9 }), style: sfStyle({ wb: 1.52, R: [0.32, 0.32], tw: [0.06, 0.095], w: 1.08 }), color: 0xe6e6e8, wheel: 0x0a0a0b })
 );
@@ -556,12 +621,12 @@ const CHASSIS = { sc998: { rake: 24.9, trail: 103, stab: 0.3, blip: 0.14 }, cp10
   tn890: { rake: 25, trail: 108, stab: 0.14, blip: 0.13 }, six1050: { rake: 27.5, trail: 120, stab: 0.25, blip: 0.22, shiftT: 0.38 } };
 /* SUPERMOTO: single-cylinder, tall, narrow, 17-inch wire wheels. Original names; figures are estimates taken from the reference model year. */
 BIKES.push(
-  { id: 'sm690', name: 'SM-690 R', tag: 'SUPERMOTO · 690 SINGLE', ref: '2023 model year (690 cc supermoto reference)', real: true, est: true, cc: 693, cyl: 1, layout: 'Single cylinder, SOHC 4-valve', firing: 'one pulse every 720°', kw: 55, kwRpm: 8000, nm: 73.5, nmRpm: 6500, redline: 9000, idle: 1550,
+  { id: 'sm690', name: 'SM-690 R', tag: 'SUPERMOTO · 690 SINGLE', ref: '2023-style 690 cc supermoto', real: true, est: true, cc: 693, cyl: 1, layout: 'Single cylinder, SOHC 4-valve', firing: 'one pulse every 720°', kw: 55, kwRpm: 8000, nm: 73.5, nmRpm: 6500, redline: 9000, idle: 1550,
     mass: 160, primary: 2.194, gears: [2.5, 1.75, 1.333, 1.095, 0.957, 0.87], final: 2.5, wheelR: 0.312, CdA: 0.6, inertia: 0.02, wb: 1.47, cgH: 0.7, cgB: 0.7, brakeF: 8.8, brakeR: 3.6, abs: true, tc: true, qs: true, maxLean: 53, leanResp: 1.4, susp: 2.1, ebK: 1.5,
     tq: [[0, 30], [1500, 46], [3000, 60], [4500, 69], [5500, 72.5], [6500, 73.5], [7500, 69.5], [8000, 65.6], [8600, 58], [9000, 50], [9400, 25]],
     snd: { eq: [2, 0], fire: [0], bank: [0], dA: 0.0052, dB: 0.0052, dC: 0.0098, gAB: 0.5, gC: 0.36, pw: 0.2, pwMax: 0.0046, jit: 0.02, cylVar: 0, lowF: [95, 260], bodyF: 290, bodyQ: 1.4, raspF: [620, 1150], biteF: 2300, mixOn: { low: 1.2, body: 2.5, rasp: [1.1, 1.5], bite: [0.14, 0.4] }, mixOff: { low: 1.0, body: 1.7, rasp: 0.65, bite: 0.08 }, drive: [2.8, 1.8], miss: 0.3, tick: [0.3, 0.45], whine: { o: [42, 29], a: 0.01 }, int: { f1: [240, 420], f2: 820, lo: 110, nz: 0.6, howl: [0.35, 0.6] }, live: { exh: 1.4, intk: 0.6, lp: 0.8 }, start: 0.75 },
     style: { kind: 'moto', wb: 1.47, R: [0.3, 0.312], tw: [0.058, 0.078], rim: [0.222, 0.222], frame: 0xe2600c, mTrellis: true, exh: 'high', dash: 'tft', wheelStyle: 'wire', plastics: 0xe9e9ec, seatC: 0x16161a }, color: 0xe2600c, wheel: 0x0e0e10 },
-  { id: 'sm250', name: 'SM-250 X', tag: 'SUPERMOTO · 250 SINGLE', ref: '2008 model year (250 cc supermoto reference)', real: true, est: true, cc: 250, cyl: 1, layout: 'Single cylinder, DOHC 4-valve', firing: 'one pulse every 720°', kw: 22.6, kwRpm: 10000, nm: 23.7, nmRpm: 8000, redline: 11500, idle: 1600,
+  { id: 'sm250', name: 'SM-250 X', tag: 'SUPERMOTO · 250 SINGLE', ref: '2008-style 250 cc supermoto', real: true, est: true, cc: 250, cyl: 1, layout: 'Single cylinder, DOHC 4-valve', firing: 'one pulse every 720°', kw: 22.6, kwRpm: 10000, nm: 23.7, nmRpm: 8000, redline: 11500, idle: 1600,
     mass: 134, primary: 3.12, gears: [2.642, 1.812, 1.318, 1.04, 0.888, 0.785], final: 3.231, wheelR: 0.305, CdA: 0.58, inertia: 0.0085, wb: 1.425, cgH: 0.69, cgB: 0.68, brakeF: 8.0, brakeR: 3.4, abs: false, tc: false, qs: false, maxLean: 53, leanResp: 1.55, susp: 2.2, ebK: 1.3,
     tq: [[0, 9], [2000, 14], [4000, 18.5], [6000, 21.5], [8000, 23.7], [9000, 23.2], [10000, 21.6], [11000, 19], [11500, 16.5], [12000, 8]],
     snd: { eq: [0, 3], fire: [0], bank: [0], dA: 0.0031, dB: 0.0031, dC: 0.0064, gAB: 0.46, gC: 0.3, pw: 0.17, pwMax: 0.0026, jit: 0.014, cylVar: 0, lowF: [150, 380], bodyF: 430, bodyQ: 1.6, raspF: [1000, 1900], biteF: 3300, mixOn: { low: 1.0, body: 1.4, rasp: [0.9, 1.5], bite: [0.2, 0.6] }, mixOff: { low: 0.9, body: 1.0, rasp: 0.5, bite: 0.1 }, drive: [2.3, 1.5], miss: 0.2, tick: [0.35, 0.5], whine: { o: [44, 30], a: 0.012 }, int: { f1: [380, 640], f2: 1250, lo: 170, nz: 0.6, howl: [0.45, 0.8] }, live: { exh: 1.05, intk: 0.8, lp: 0.9 }, start: 0.95 },
@@ -573,25 +638,25 @@ Object.assign(CHASSIS, { sm690: { rake: 26.4, trail: 107, stab: 0.1, blip: 0.13 
 const SM2 = { mass: 0, wheelR: 0.305, CdA: 0.56, cgH: 0.72, cgB: 0.69, abs: false, tc: false, qs: false, maxLean: 52, leanResp: 1.55, susp: 2.2, two: true, cyl: 1, layout: 'Two-stroke single, reed valve, exhaust power valve', firing: 'one pulse every 360°' };
 const sm2Style = (o) => Object.assign({ kind: 'moto', two: true, R: [0.298, 0.305], tw: [0.054, 0.07], rim: [0.222, 0.222], exh: 'chamber', dash: 'single', wheelStyle: 'wire', plastics: 0xe9e9ec }, o);
 BIKES.push(
-  Object.assign({}, SM2, { id: 'tx300', name: 'TX-300 SM', tag: 'TWO-STROKE SUPERMOTO · 300', ref: '2018 model year (300 cc two-stroke enduro reference, supermoto conversion)', real: true, est: true, cc: 293, kw: 39.5, kwRpm: 7500, nm: 53, nmRpm: 6300, redline: 8800, idle: 1650,
+  Object.assign({}, SM2, { id: 'tx300', name: 'TX-300 SM', tag: 'TWO-STROKE SUPERMOTO · 300', ref: '2018-style 300 cc two-stroke enduro' + ' · supermoto build', real: true, est: true, cc: 293, kw: 39.5, kwRpm: 7500, nm: 53, nmRpm: 6300, redline: 8800, idle: 1650,
     mass: 113, primary: 2.769, gears: [2.286, 1.625, 1.25, 1.045, 0.88, 0.769], final: 3.143, inertia: 0.0058, wb: 1.48, brakeF: 8.4, brakeR: 3.4, ebK: 0.62, band: [4300, 6300],
     tq: [[0, 13], [1500, 25], [2500, 31], [3500, 35.5], [4300, 39], [5000, 47], [5700, 51.5], [6300, 53], [7000, 51], [7600, 46], [8200, 38], [8800, 27], [9300, 12]],
     snd: { eq: [3, 1], fire: [0, 360], bank: [0, 0], cylVar: 0, dA: 0.0044, dB: 0.0044, dC: 0.0082, gAB: 0.42, gC: 0.3, pw: 0.16, pwMax: 0.0034, jit: 0.022, lowF: [110, 300], bodyF: 520, bodyQ: 1.6, raspF: [1300, 2300], biteF: 3600, mixOn: { low: 0.9, body: 1.6, rasp: [1.2, 2.0], bite: [0.3, 0.8] }, mixOff: { low: 0.8, body: 1.1, rasp: 0.7, bite: 0.18 }, drive: [3.0, 1.9], miss: 0.32, popP: 0.09, tick: [0.12, 0.2], whine: { o: [40, 27], a: 0.008 }, int: { f1: [420, 700], f2: 1500, lo: 160, nz: 0.8, howl: [0.3, 0.55] }, live: { exh: 0.62, intk: 0.7, lp: 1.1 }, start: 0.9,
       two: { fC: 560, q: 7, ring: 1.15, rt: [4300, 7600], bw: 900, reed: 0.7, sil: 1, metal: 2.7, four: 0.42 } },
     style: sm2Style({ wb: 1.48, frame: 0xe2600c, mTrellis: true, plastics: 0xf06a0f, seatC: 0x16161a, shroud: 1.0 }), color: 0xf06a0f, wheel: 0x0e0e10 }),
-  Object.assign({}, SM2, { id: 'yx125', name: 'YX-125 SM', tag: 'TWO-STROKE SUPERMOTO · 125', ref: '2005 model year (125 cc two-stroke motocross reference, supermoto conversion)', real: true, est: true, cc: 124, kw: 27, kwRpm: 11500, nm: 24, nmRpm: 10500, redline: 12800, idle: 1900,
+  Object.assign({}, SM2, { id: 'yx125', name: 'YX-125 SM', tag: 'TWO-STROKE SUPERMOTO · 125', ref: '2005-style 125 cc two-stroke motocross' + ' · supermoto build', real: true, est: true, cc: 124, kw: 27, kwRpm: 11500, nm: 24, nmRpm: 10500, redline: 12800, idle: 1900,
     mass: 97, primary: 3.421, gears: [2.385, 1.813, 1.5, 1.278, 1.125, 1.0], final: 3.214, inertia: 0.0024, wb: 1.44, brakeF: 8.2, brakeR: 3.2, ebK: 0.6, band: [8200, 10500], maxLean: 53, leanResp: 1.65,
     tq: [[0, 4], [2000, 7], [4000, 9.5], [6000, 12], [7500, 14], [8200, 15.5], [9000, 20], [9800, 23], [10500, 24], [11500, 22.4], [12200, 18], [12800, 13], [13300, 6]],
     snd: { eq: [-4, 4], fire: [0, 360], bank: [0, 0], cylVar: 0, dA: 0.0024, dB: 0.0024, dC: 0.0047, gAB: 0.4, gC: 0.3, pw: 0.15, pwMax: 0.0018, jit: 0.016, lowF: [200, 520], bodyF: 900, bodyQ: 1.8, raspF: [2200, 3800], biteF: 5200, mixOn: { low: 0.5, body: 1.4, rasp: [1.3, 2.2], bite: [0.45, 1.2] }, mixOff: { low: 0.5, body: 1.0, rasp: 0.8, bite: 0.25 }, drive: [3.2, 2.0], miss: 0.28, popP: 0.08, tick: [0.12, 0.22], whine: { o: [42, 28], a: 0.01 }, int: { f1: [700, 1200], f2: 2400, lo: 260, nz: 0.8, howl: [0.4, 0.8] }, live: { exh: 0.52, intk: 0.8, lp: 1.25 }, start: 1.1,
       two: { fC: 1150, q: 9, ring: 1.35, rt: [8200, 12000], bw: 1100, reed: 0.9, sil: 1.1, metal: 2.9, four: 0.5 } },
     style: sm2Style({ wb: 1.44, frame: 0xb9bec6, plastics: 0x1d4fd0, seatC: 0x14306e, shroud: 0.85, scale: 0.97 }), color: 0x1d4fd0, wheel: 0x0e0e10 }),
-  Object.assign({}, SM2, { id: 'dx200', name: 'DX-200 WR SM', tag: 'TWO-STROKE SUPERMOTO · 200', ref: '1991 model year (200 cc two-stroke enduro reference, supermoto conversion)', real: true, est: true, cc: 195, kw: 25.7, kwRpm: 8500, nm: 29, nmRpm: 7500, redline: 9800, idle: 1700,
+  Object.assign({}, SM2, { id: 'dx200', name: 'DX-200 WR SM', tag: 'TWO-STROKE SUPERMOTO · 200', ref: '1991-style 200 cc two-stroke enduro' + ' · supermoto build', real: true, est: true, cc: 195, kw: 25.7, kwRpm: 8500, nm: 29, nmRpm: 7500, redline: 9800, idle: 1700,
     mass: 121, primary: 2.85, gears: [2.833, 1.875, 1.388, 1.125, 0.954, 0.84], final: 2.933, inertia: 0.0036, wb: 1.43, brakeF: 7.4, brakeR: 3.0, ebK: 0.6, band: [5800, 7500], cgH: 0.7, susp: 2.0, leanResp: 1.45,
     tq: [[0, 7], [2000, 13], [3500, 17], [5000, 20.5], [5800, 22], [6500, 26], [7000, 28.2], [7500, 29], [8500, 28.6], [9300, 24], [9800, 18], [10300, 8]],
     snd: { eq: [-1, 2], fire: [0, 360], bank: [0, 0], cylVar: 0, dA: 0.0033, dB: 0.0033, dC: 0.0063, gAB: 0.38, gC: 0.26, pw: 0.17, pwMax: 0.0026, jit: 0.02, lowF: [150, 400], bodyF: 700, bodyQ: 1.5, raspF: [1700, 2900], biteF: 4300, mixOn: { low: 0.65, body: 1.3, rasp: [1.1, 1.8], bite: [0.3, 0.85] }, mixOff: { low: 0.65, body: 0.9, rasp: 0.65, bite: 0.18 }, drive: [2.6, 1.7], miss: 0.3, popP: 0.07, tick: [0.1, 0.18], whine: { o: [40, 27], a: 0.008 }, int: { f1: [520, 900], f2: 1900, lo: 200, nz: 0.7, howl: [0.3, 0.6] }, live: { exh: 0.56, intk: 0.75, lp: 1.1 }, start: 1.0,
       two: { fC: 820, q: 6, ring: 0.95, rt: [5800, 9200], bw: 1000, reed: 0.6, sil: 0.85, metal: 2.6, four: 0.45 } },
     style: sm2Style({ wb: 1.43, frame: 0x101012, plastics: 0xf2f2f4, seatC: 0x1b2f7a, shroud: 0.9, retro: true }), color: 0x1b3fa6, wheel: 0xb9bec6 }),
-  Object.assign({}, SM2, { id: 'cx500', name: 'CX-500 SM', tag: 'TWO-STROKE SUPERMOTO · 500', ref: '2001 model year (500 cc two-stroke motocross reference, supermoto conversion)', real: true, est: true, cc: 491, kw: 44, kwRpm: 7000, nm: 66, nmRpm: 5800, redline: 7900, idle: 1450, gears: [1.857, 1.437, 1.15, 0.958, 0.833],
+  Object.assign({}, SM2, { id: 'cx500', name: 'CX-500 SM', tag: 'TWO-STROKE SUPERMOTO · 500', ref: '2001-style 500 cc two-stroke motocross' + ' · supermoto build', real: true, est: true, cc: 491, kw: 44, kwRpm: 7000, nm: 66, nmRpm: 5800, redline: 7900, idle: 1450, gears: [1.857, 1.437, 1.15, 0.958, 0.833],
     mass: 114, primary: 2.192, final: 3.0, inertia: 0.0105, wb: 1.49, brakeF: 8.4, brakeR: 3.4, ebK: 0.66, band: [3800, 5800], cgH: 0.73, leanResp: 1.4,
     tq: [[0, 22], [1500, 36], [2500, 44], [3200, 47], [3800, 50], [4500, 59], [5200, 64.5], [5800, 66], [6500, 63], [7000, 59], [7500, 52], [7900, 44], [8300, 20]],
     snd: { eq: [5, -1], fire: [0, 360], bank: [0, 0], cylVar: 0, dA: 0.0062, dB: 0.0062, dC: 0.0112, gAB: 0.46, gC: 0.34, pw: 0.19, pwMax: 0.0052, jit: 0.03, lowF: [85, 240], bodyF: 380, bodyQ: 1.4, raspF: [1000, 1800], biteF: 3000, mixOn: { low: 1.2, body: 1.8, rasp: [1.2, 1.9], bite: [0.25, 0.7] }, mixOff: { low: 1.0, body: 1.2, rasp: 0.7, bite: 0.16 }, drive: [3.3, 2.0], miss: 0.36, popP: 0.12, tick: [0.12, 0.2], whine: { o: [40, 27], a: 0.006 }, int: { f1: [330, 560], f2: 1200, lo: 130, nz: 0.8, howl: [0.3, 0.5] }, live: { exh: 0.66, intk: 0.65, lp: 0.95 }, start: 0.8,
@@ -1571,7 +1636,7 @@ class AudioEngine {
     if (!this.engStarted && this.engSrc.length) { const t = this.ctx.currentTime + 0.03; for (const s of this.engSrc) s.start(t); this.engStarted = true; }
   }
   suspend() { if (this.ready && this.ctx.state === 'running') this.ctx.suspend().catch(() => { }); }
-  setVolume(v) { this.vol = v; if (this.ready) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); }
+  setVolume(v) { this.vol = v; if (this.ready) this.master.gain.setTargetAtTime(PLAT.silent() ? 0 : v, this.ctx.currentTime, 0.05); } /* muted by the player, the host (ads, tab switch) or a hidden page */
   play(buf, vol, rate, delay) {
     if (!this.running) return;
     const c = this.ctx, s = c.createBufferSource(), g = c.createGain();
@@ -3151,11 +3216,11 @@ const CAREER = (() => {
   const blank = () => ({ v: 1, xp: 0, cr: 0, done: {}, rec: {}, dist: 0, owned: {}, ach: {}, life: { nm: 0, wheelie: 0, rides: 0 } });
   let S = blank(), fresh = true;
   /* ---------- SAVE ---------- */
-  function load() { try { const raw = localStorage.getItem(KEY); if (raw) { const j = JSON.parse(raw), b = blank(); fresh = false;
+  function load() { try { const raw = STORE.get(KEY); if (raw) { const j = JSON.parse(raw), b = blank(); fresh = false;
         S = { v: 1, xp: Math.floor(num(j.xp, 0)), cr: Math.floor(num(j.cr, 0)), done: obj(j.done), rec: obj(j.rec), dist: num(j.dist, 0), owned: obj(j.owned), ach: obj(j.ach), life: Object.assign(b.life, obj(j.life)), bikes: j.bikes && typeof j.bikes === 'object' && !Array.isArray(j.bikes) && Object.keys(j.bikes).some(k => BIKES.some(d => d.id === k)) ? j.bikes : undefined, ev: obj(j.ev), ch: Math.min(7, Math.max(1, Math.floor(num(j.ch, 1)))), slots: Math.floor(num(j.slots, 0)) };
         if (S.bikes) for (const k in S.bikes) if (!BIKES.some(d => d.id === k)) delete S.bikes[k];
         for (const k in S.done) if (!MIS.some(m => m.id === k)) delete S.done[k]; for (const k in S.rec) if (typeof S.rec[k] !== 'number' || !isFinite(S.rec[k])) delete S.rec[k]; } } catch (e) { S = blank(); } }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function save() { STORE.set(KEY, JSON.stringify(S)); }
   const level = xp => Math.floor(Math.sqrt(xp / 300)) + 1, levelXp = l => (l - 1) * (l - 1) * 300, doneN = () => Object.keys(S.done).length;
   /* ---------- MAPS ---------- */
   const MAPS = [{ id: 'training', name: 'TRAINING PARK', need: 0, ch: 1, built: true, desc: 'Wide open section of the expressway · light traffic · stunt practice' }, { id: 'tokyo', name: 'TOKYO MIDNIGHT', need: 5, ch: 2, built: true, desc: 'Elevated expressway, neon, tunnels, traffic' },
@@ -3186,7 +3251,7 @@ const CAREER = (() => {
     M('k1', 1, 'BIKE', 'BOULEVARD', 'IRON CHIEF 114: ride 5 km in one run', R => R.dist / 1000, 5, d => d.id === 'chief'), M('k2', 1, 'BIKE', 'SMALL BUT ANGRY', 'Any 250 cc or smaller: reach 150 km/h', R => R.top, 150, d => d.cc <= 250),
     M('k3', 2, 'BIKE', 'MOTARD STYLE', 'Supermoto: hold a wheelie for 4 s', R => R.wheelieLong, 4, d => d.style.kind === 'moto'), M('k4', 2, 'BIKE', 'TOP END', 'GX-1340 PEREGRINE: reach 280 km/h', R => R.top, 280, d => d.id === 'gx1340'),
     M('m1', 2, 'MAP', 'CLEAN NIGHT', 'Tokyo: 10 km without crashing', R => R.clean / 1000, 10, tk), M('m2', 1, 'MAP', 'TEST TRACK', 'Training Park: reach 250 km/h', R => R.top, 250, tr), M('m3', 2, 'MAP', 'CRUISING ALTITUDE', 'Hold 200 km/h or more for 30 s', R => R.fastT, 30),
-    M('v1', 0, 'VTEC', 'SWITCH-OVER', 'SF-400 REVO: cross the valve switch 5 times', R => R.vtSw, 5, d => d.id === 'sf400r'), M('v2', 1, 'VTEC', 'ON THE CAM', 'SF-400 REVO: 20 s on four valves in one run', R => R.vt4T, 20, d => d.id === 'sf400r'), M('v3', 2, 'VTEC', 'REVO FLAT OUT', 'SF-400 REVO: reach 170 km/h', R => R.top, 170, d => d.id === 'sf400r'),
+    M('v1', 0, 'V-SWITCH', 'SWITCH-OVER', 'SF-400 REVO: cross the valve switch 5 times', R => R.vtSw, 5, d => d.id === 'sf400r'), M('v2', 1, 'V-SWITCH', 'ON THE CAM', 'SF-400 REVO: 20 s on four valves in one run', R => R.vt4T, 20, d => d.id === 'sf400r'), M('v3', 2, 'VTEC', 'REVO FLAT OUT', 'SF-400 REVO: reach 170 km/h', R => R.top, 170, d => d.id === 'sf400r'),
     M('p1', 1, 'TWO-STROKE', 'ON THE PIPE', 'Two-stroke: 15 s in the powerband on the throttle', R => R.bandT, 15, d => !!d.two), M('p2', 2, 'TWO-STROKE', 'KEEP IT SINGING', 'Two-stroke: 45 s in the powerband in one run', R => R.bandT, 45, d => !!d.two),
     M('p3', 2, 'TWO-STROKE', 'BAND HIT', 'Two-stroke: hold a wheelie for 3 s', R => R.wheelieLong, 3, d => !!d.two)];
   const ACH = [['First blood', L => doneN() >= 1], ['Ten down', L => doneN() >= 10], ['Half way', L => doneN() >= 26], ['Completionist', L => doneN() >= MIS.length], ['Century', L => L.dist >= 100000], ['Traffic surgeon', L => L.life.nm >= 100], ['One-wheel minute', L => L.life.wheelie >= 60], ['Level 10', L => level(L.xp) >= 10]];
@@ -3309,6 +3374,31 @@ const CAREER = (() => {
   function canStart() { if (typeof EVENTS !== 'undefined' && EVENTS.cur()) return true; if (CFG.mode === 'traffic' && !playable('tokyo')) { toast('TRAFFIC CHALLENGE NEEDS TOKYO MIDNIGHT · COMPLETE 5 MISSIONS'); return false; } return true; }
   const bankNow = () => { if (R) bank(); };
   return { save, snd, bankNow, get wasFresh() { return fresh; }, init, begin, update, crash, finish, canUse, priceOf, buyParts, sanitize, decorate, menuUI, curMap, canStart, playable, get S() { return S; }, get R() { return R; }, MIS, MAPS, level, _complete: id => complete(MIS.find(m => m.id === id)), _reset: () => { S = blank(); save(); } };
+})();
+
+/* ===================== FIRST-RIDE TUTORIAL =====================
+   Teaches the controls by doing them, one step at a time, on the first ride (touch or keyboard wording to match the device).
+   Each step ends when the player has actually done it; SKIP closes it. Shown once (CFG.tutDone). */
+const TUT = (() => {
+  let on = false, i = 0, acc = 0, endT = 0;
+  const T = () => IS_TOUCH;
+  const STEPS = [
+    { txt: () => T() ? 'HOLD GAS (RIGHT) TO ACCELERATE' : 'HOLD W TO ACCELERATE', el: 'tThr', done: dt => bike.v > 8.5 },
+    { txt: () => T() ? 'SLIDE YOUR THUMB ON THE LEAN PAD (LEFT) TO TURN' : 'A / D TO LEAN AND TURN', el: 'tSteer', done: dt => (acc = Math.abs(bike.lean) > 0.18 ? acc + dt : acc) > 0.7 },
+    { txt: () => T() ? 'HOLD BRAKE TO SLOW DOWN' : 'HOLD S TO BRAKE', el: 'tBrk', done: dt => (acc = (bike.brakeF || 0) > 0.35 ? acc + dt : acc) > 0.5 },
+    { txt: () => 'GOOD · NOW RIDE · THE GOAL IS SHOWN AT THE TOP', el: null, done: dt => (acc += dt) > 3.2 },
+  ];
+  function paint() { const s = STEPS[i]; $('tutTxt').textContent = s.txt(); $('tutN').textContent = (i + 1) + ' / ' + STEPS.length; document.querySelectorAll('.tutHi').forEach(e => e.classList.remove('tutHi')); if (s.el && T() && $(s.el)) $(s.el).classList.add('tutHi'); }
+  function start() { if (CFG.tutDone) return; on = true; i = 0; acc = 0; endT = 0; show('tut', false); }
+  function stop(done) { if (!on) return; on = false; show('tut', false); document.querySelectorAll('.tutHi').forEach(e => e.classList.remove('tutHi')); if (done) { CFG.tutDone = true; saveCfg(); } }
+  function update(dt) {
+    if (!on || GM.state !== 'ride') return;
+    if (!(bike.es === 'run' || bike.es === 'stab') || GM.crashT > 0) return; /* wait for the engine to run */
+    if ($('tut').classList.contains('hidden')) { show('tut', true); paint(); }
+    if (STEPS[i].done(dt)) { i++; acc = 0; if (i >= STEPS.length) return stop(true); paint(); CAREER.snd && CAREER.snd('point'); }
+  }
+  function init() { $('tutSkip').addEventListener('click', e => { e.stopPropagation(); stop(true); }); }
+  return { start, stop, update, init, get on() { return on; } };
 })();
 
 /* ===================== EVENTS: career chapters, AI rivals, races, economy (bikes, garage slots, upkeep) =====================
@@ -3450,7 +3540,7 @@ const EVENTS = (() => {
     CAREER.finish(true); save(); show('evHud', false);
     $('resBody').innerHTML = `<div class="rrow"><span>${TYPE[e.type]}</span><b>${e.name}</b></div><div class="rrow"><span>RESULT</span><b>${won ? '<em>WIN</em>' : why || 'LOST'}</b></div>${detail}
       <div class="rrow"><span>PRIZE</span><b>+$${pz.toLocaleString('en-US')}${won && !first ? ' (repeat win)' : ''}</b></div><div class="rrow"><span>XP</span><b>+${xp.toLocaleString('en-US')}</b></div><div class="rrow"><span>RUNNING COSTS</span><b>−$${up}</b></div>${extra ? `<div class="rrow"><span>CAREER</span><b><em>${extra}</em></b></div>` : ''}`;
-    X.result = true; const again = e.id; setTimeout(() => { toMenu(); resultButtons(won ? null : again); show('results', true); }, 1200);
+    PLAT.msg(won ? 'level_completed' : 'level_failed'); X.result = true; const again = e.id; setTimeout(() => { toMenu(); resultButtons(won ? null : again); show('results', true); }, 1200);
     if (won) CAREER.snd(first && e.boss ? 'map' : 'mission'); else CAREER.snd('lost');
   }
   /* called from toMenu: true if an event was running (it handles its own end) */
@@ -3575,11 +3665,12 @@ class Traffic {
 
 /* ===================== GAME ===================== */
 const $ = id => document.getElementById(id);
-const IS_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+const IS_TOUCH = PLAT.touch() != null ? PLAT.touch() : ('ontouchstart' in window) || navigator.maxTouchPoints > 0; /* on Playgama the Bridge's device type decides the control scheme */
 const CFG = { wc: 0, stA: true, uiVol: 0.5, map: 'training', slideA: true, autoBlip: true, quick: true, preset: 'sport', sens: 1, lin: 1.3, resp: 1, leanSp: 1, counter: true, tc: true, abs: true, snd: 'realtime', debug: false, hv: 2, trans: 'auto', weather: 'dry', assist: IS_TOUCH ? 1 : 0.5, quality: IS_TOUCH ? 1 : 2, bloom: true, mirrors: true, gyro: false, volume: 0.8, fov: 70, fps: false, mode: 'free', frTraffic: true, bike: 'rl1000', custom: {}, vtecLamp: true };
 if (IS_TOUCH && navigator.deviceMemory && navigator.deviceMemory <= 3) CFG.quality = 0; // low-memory phones start on LOW; the frame-rate monitor steps down further while riding
-try { Object.assign(CFG, JSON.parse(localStorage.getItem('redline.cfg') || '{}')); } catch (e) { }
-if (CFG.lang !== 'en' && CFG.lang !== 'ja') CFG.lang = /^ja/i.test(navigator.language || '') ? 'ja' : 'en'; // first start follows the device language
+try { Object.assign(CFG, JSON.parse(STORE.get('redline.cfg') || '{}')); } catch (e) { }
+if (PLAT.pg) { if (!CFG.langPicked) CFG.lang = PLAT.lang(); } /* Playgama: the platform's language, English otherwise; a language the player picked in the game stays */
+else if (CFG.lang !== 'en' && CFG.lang !== 'ja') CFG.lang = /^ja/i.test(navigator.language || '') ? 'ja' : 'en'; // first start follows the device language
 if (CFG.tv !== 1) { CFG.tv = 1; CFG.frTraffic = true; } // traffic is on by default
 CFG.gyro = false; // gyro steering never starts switched on, even if it was on last time; it can be turned on in SETTINGS for the session
 if (CFG.wc === true) CFG.wc = 2; else if (CFG.wc === false) CFG.wc = 0;
@@ -3588,7 +3679,7 @@ CFG.hv = 3; CFG.assist = 0; CFG.slideA = false; // steering assist and slide ass
 if (!['auto', 'manual', 'clutch'].includes(CFG.trans)) CFG.trans = 'auto';
 const STATS = {};
 const curCustom = () => { const d = bikeById(CFG.bike); CFG.bike = d.id; const c = CFG.custom[d.id] = Object.assign(defaultCustom(d), CFG.custom[d.id] || {}); if (!EXHAUSTS[c.exhaust]) c.exhaust = c.exhaust === 'race' ? 'full' : 'stock'; if (!!EXHAUSTS[c.exhaust].two !== !!d.two) c.exhaust = d.two ? 'ch_stock' : 'stock'; return c; };
-const saveCfg = () => { try { localStorage.setItem('redline.cfg', JSON.stringify(CFG)); } catch (e) { } };
+const saveCfg = () => STORE.set('redline.cfg', JSON.stringify(CFG));
 
 const GM = { state: 'boot', view: 'fp', frame: 0, last: 0, acc: 0, startT: 9, crashT: 0, popT: 0, prevLoad: 0, shake: 0, flame: 0, light: true, topSpeed: 0, fpsAcc: 0, fpsN: 0, slowT: 0, menuA: 0, wet: 0, tun: 0 };
 const INP = { th: 0, br: 0, rear: 0, left: 0, right: 0, up: false, down: false, horn: false, gyro: 0, tTh: 0, tBr: 0, tL: 0, tR: 0 };
@@ -3951,12 +4042,12 @@ function hudLayout(now) {
     for (let k = 0; k < 6; k++) { let moved = false; for (const q of placed) if (r.left < q.right - 2 && r.right > q.left + 2 && top < q.bottom + 6 && top + r.height > q.top - 2) { top = q.bottom + 6; moved = true; } if (!moved) break; }
     if (Math.abs(top - r.top) > 1) e.style.top = top + 'px'; placed.push({ left: r.left, right: r.right, top, bottom: top + r.height }); };
   for (const id of ['tHorn', 'tLight', 'tCam', 'tPause']) { const e = $(id); if (vis(e)) placed.push(e.getBoundingClientRect()); }
-  put($('hudTop')); put($('evLine')); put($('cBox'));
+  put($('hudTop')); put($('evLine')); put($('cBox')); put($('tut'));
   const low = placed.reduce((m, q) => Math.max(m, q.bottom), 0); /* stunt / milestone pop-ups go below the whole stack */
   for (const id of ['cPop', 'cStunt']) { const e = $(id); if (!e) continue; e.style.top = ''; const t = e.getBoundingClientRect().top; if (t < low + 8) e.style.top = (low + 8 + (id === 'cStunt' ? 34 : 0)) + 'px'; }
 }
 function updateHUD(now) {
-  hudLayout(now);
+  hudLayout(now); TUT.update(Math.min(0.1, now - (GM.tutT || now))); GM.tutT = now;
   const kmh = Math.round(bike.v * 3.6), gear = bike.gear === 0 ? 'N' : String(bike.gear);
   setTxt('hSpeed', kmh); setTxt('hGear', gear); setTxt('hOdo', (bike.odo / 1000).toFixed(2));
   const rf = clamp(bike.rpm / (bike.S.redline * 1.03), 0, 1), bar = $('hRpmBar');
@@ -4173,7 +4264,7 @@ function bikeListUI() { // MY GARAGE: owned bikes as large cards
 /* ---------- menus / flow ---------- */
 function show(id, on) { $(id).classList.toggle('hidden', !on); }
 function startRide() {
-  if (!CAREER.canStart()) return;
+  if (!CAREER.canStart()) return; PLAT.msg('level_started');
   document.querySelectorAll('.panel.full').forEach(p => p.classList.add('hidden')); document.querySelectorAll('#menuList button').forEach(x => x.classList.remove('act'));
   audio.resume(); audio.setVolume(CFG.volume);
   if (BK.root.parent !== scene) scene.add(BK.root);
@@ -4185,16 +4276,17 @@ function startRide() {
   show('menu', false); show('hud', true); show('touch', IS_TOUCH); show('pauseUI', false);
   $('hFps').textContent = '';
   if (CFG.gyro) requestGyro();
-  if (!GM.hinted) { GM.hinted = true; setTimeout(() => toast(IS_TOUCH ? 'HOLD GAS · SLIDE THUMB LEFT / RIGHT TO LEAN' : 'W THROTTLE · S BRAKE · A/D LEAN · E/Q SHIFT · C VIEW'), 1200); }
+  if (!CFG.tutDone) TUT.start(); else if (!GM.hinted) { GM.hinted = true; setTimeout(() => toast(IS_TOUCH ? 'HOLD GAS · SLIDE THUMB LEFT / RIGHT TO LEAN' : 'W THROTTLE · S BRAKE · A/D LEAN · E/Q SHIFT · C VIEW'), 1200); }
 }
 function pause(on) {
   if (on && GM.state !== 'ride') return;
-  GM.state = on ? 'pause' : 'ride'; show('pauseUI', on);
+  GM.state = on ? 'pause' : 'ride'; show('pauseUI', on); if (on) show('tut', false); PLAT.msg(on ? 'level_paused' : 'level_resumed');
   if (on) audio.suspend(); else { audio.resume(); GM.last = performance.now() / 1000; }
 }
 function toMenu() {
-  if (GM.state === 'ride' || GM.state === 'pause') { if (!EVENTS.onQuit()) CAREER.finish(); }
-  GM.state = 'menu'; audio.resume(); audio.stopEngine(); traffic.menuMode = true; GM.killT = 3;
+  const fromRide = GM.state === 'ride' || GM.state === 'pause';
+  if (fromRide) { if (!EVENTS.onQuit()) CAREER.finish(); }
+  GM.state = 'menu'; if (fromRide) { TUT.stop(); PLAT.inter('ride_end'); } /* natural pause: the ride is over, back at the menu */ audio.resume(); audio.stopEngine(); traffic.menuMode = true; GM.killT = 3;
   show('pauseUI', false); show('hud', false); show('touch', false); show('menu', true); $('fade').style.opacity = 0; $('crashMsg').classList.remove('show');
   { const r = bike.rpm; bike.reset(bike.s, RD.lanes[0]); bike.rpm = r; bike.gear = 0; bike.stopEngine(); } // the engine winds down audibly
   for (const c of traffic.cars) if (c.dir > 0) c.lane = 2;
@@ -4245,10 +4337,12 @@ function initMenus() {
     if (k === 'mode' || k === 'frTraffic') { if (GM.state !== 'menu') setTraffic(); CAREER.menuUI(); }
     if (k === 'fps' && !v) $('hFps').textContent = '';
   }));
-  refresh();
+  refresh(); TUT.init();
+  /* mute: one tap, everywhere a player might look for it (menu, garage, pause) */
+  document.querySelectorAll('.muteB').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); CFG.mute = !CFG.mute; saveCfg(); audio.resume(); PLAT.apply(); }));
   /* one-tap language switch, on the main menu, every menu screen, the garage and the pause menu */
   const langUI = () => document.querySelectorAll('.langT b').forEach(x => x.classList.toggle('on', x.dataset.l === CFG.lang));
-  document.querySelectorAll('.langT').forEach(t => t.addEventListener('click', e => { e.stopPropagation(); CFG.lang = CFG.lang === 'ja' ? 'en' : 'ja'; saveCfg(); refresh(); I18N.set(CFG.lang); langUI(); }));
+  document.querySelectorAll('.langT').forEach(t => t.addEventListener('click', e => { e.stopPropagation(); CFG.lang = CFG.lang === 'ja' ? 'en' : 'ja'; CFG.langPicked = true; saveCfg(); refresh(); I18N.set(CFG.lang); langUI(); }));
   document.querySelectorAll('.opt[data-k="lang"] button').forEach(b => b.addEventListener('click', langUI)); langUI();
   document.querySelectorAll('.setBtn').forEach(b => b.addEventListener('click', () => { show('pSet2', true); $('pSet2').insertBefore($('setBody'), $('bSetClose')); }));
   $('bSetClose').addEventListener('click', () => { show('pSet2', false); $('pSet').appendChild($('setBody')); });
@@ -4259,20 +4353,21 @@ async function boot() {
   if (!window.THREE) return fail('COULD NOT LOAD THE 3D ENGINE (three.js). CHECK YOUR CONNECTION AND RELOAD.');
   audio = new AudioEngine(); audio.want = CFG.snd === 'classic' ? 'classic' : 'realtime'; audio.onPop = () => { GM.flame = 1; };
   msg.textContent = 'SYNTHESISING ENGINE SOUND';
-  try { await audio.build(p => { bar.style.transform = `scaleX(${(p * 0.35).toFixed(3)})`; }); } catch (e) { console.error(e); audio.ready = false; }
+  PLAT.init(); const prog = p => { bar.style.transform = `scaleX(${p.toFixed(3)})`; PLAT.progress(30 + p * 70); };
+  try { await audio.build(p => prog(p * 0.35)); } catch (e) { console.error(e); audio.ready = false; }
   for (const d of BIKES) STATS[d.id] = measureBike(d); // performance bars come from the real physics model
   msg.textContent = 'TUNING ENGINE · ' + bikeById(CFG.bike).name;
-  try { await audio.setEngine(bikeById(CFG.bike), curCustom().exhaust, p => { bar.style.transform = `scaleX(${(0.35 + p * 0.45).toFixed(3)})`; }); } catch (e) { console.error(e); }
+  try { await audio.setEngine(bikeById(CFG.bike), curCustom().exhaust, p => prog(0.35 + p * 0.45)); } catch (e) { console.error(e); }
   msg.textContent = 'BUILDING TOKYO'; await new Promise(r => setTimeout(r, 30));
   try { initGraphics(); } catch (e) { console.error(e); return fail('COULD NOT START GRAPHICS: ' + (e && e.message ? e.message : 'WEBGL UNAVAILABLE')); }
-  bar.style.transform = 'scaleX(1)';
+  prog(1);
   document.body.classList.toggle('touch', IS_TOUCH); initInput(); initMenus(); applyTrans();
   show('dbg', !!CFG.debug); bike.gear = 0; bike.stopEngine(); bike.rpm = 0;
   GM.state = 'menu'; GM.last = performance.now() / 1000;
-  show('boot', false); show('menu', true);
-  requestAnimationFrame(frame);
+  show('boot', false); show('menu', true); PLAT.apply();
+  requestAnimationFrame(t => { frame(t); requestAnimationFrame(() => PLAT.ready()); }); /* game_ready once the menu's first frame is drawn and can be used */
 }
-window.addEventListener('load', boot);
+if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
 
 </script>
 </body>
