@@ -132,6 +132,7 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
       <div class="row"><span>WHEELIE ASSIST</span><div class="opt" data-k="wc"><button data-v="0">OFF</button><button data-v="1">LOW</button><button data-v="2">HIGH</button></div></div>
       <div class="row"><span>WEATHER</span><div class="opt" data-k="weather"><button data-v="dry">DRY</button><button data-v="rain">RAIN</button></div></div>
       <div class="row"><span>STOPPIE ASSIST</span><div class="opt" data-k="stA"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
+      <div class="row"><span>MUSIC</span><div class="opt" data-k="music"><button data-v="0">OFF</button><button data-v="0.25">LOW</button><button data-v="0.5">MID</button><button data-v="0.85">HIGH</button></div></div>
       <div class="row"><span>UI SOUNDS</span><div class="opt" data-k="uiVol"><button data-v="0">OFF</button><button data-v="0.5">LOW</button><button data-v="1">HIGH</button></div></div>
       <div class="row"><span>LANGUAGE</span><div class="opt" data-k="lang"><button data-v="en">ENGLISH</button><button data-v="ja">日本語</button></div></div>
       <div class="row"><span>GYRO STEERING</span><div class="opt" data-k="gyro"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
@@ -145,6 +146,7 @@ body.portrait #menu{flex-direction:column;gap:18px;background:rgba(3,3,4,.8)} bo
       <div class="row kb"><span>DEV PANEL (F3)</span><div class="opt" data-k="debug"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
       <div class="row"><span>FPS COUNTER</span><div class="opt" data-k="fps"><button data-v="false">OFF</button><button data-v="true">ON</button></div></div>
       <div class="keys kb"><b>W</b> throttle · <b>S</b> brake · <b>SPACE</b> rear brake · <b>A / D</b> lean · <b>E / Q</b> shift up / down · <b>X</b> pull up (wheelie) · <b>Z</b> weight forward (stoppie, with the front brake) · <b>SHIFT</b> clutch (clutch mode) · <b>M</b> transmission mode · <b>C</b> view · <b>L</b> headlight · <b>H</b> horn · <b>R</b> reset · <b>ESC / P</b> pause</div>
+      <div class="keys">CREDITS · Music: "Syntheticity" and "Retribution" by Tanner Helland (tannerhelland.com), licensed CC BY 4.0 · Interface sounds: Kenney (kenney.nl), CC0 · Fonts: Barlow Condensed (SIL Open Font License) · 3D: three.js (MIT)</div>
     </div>
   </div>
 </div>
@@ -441,6 +443,8 @@ const I18N = (() => {
     'standing start, 3 km (Training Park) or 5 km (Tokyo), no traffic': '停止状態からスタート、3 km（トレーニングパーク）または 5 km（東京）、交通なし'
   };
   const PHRASE = {
+    'MUSIC': '音楽',
+    'CREDITS': 'クレジット', 'Music:': '音楽：', 'Interface sounds:': '効果音（UI）：', 'licensed': 'ライセンス', 'Fonts:': 'フォント：',
     'HOLD GAS (RIGHT) TO ACCELERATE': '右のアクセルを押し続けて加速',
     'HOLD W TO ACCELERATE': 'Wキーを押し続けて加速',
     'SLIDE YOUR THUMB ON THE LEAN PAD (LEFT) TO TURN': '左のパッドで親指を左右に動かして曲がる',
@@ -1485,6 +1489,43 @@ function measureBike(def) {
   const lean = Math.min(def.maxLean, 53.5);
   return { top: vmax * 3.6, t100: t100 || 99, brake, handling: lean / 53.5 * 0.5 + Math.min(1.3, def.leanResp) / 1.3 * 0.5, torque: def.nm, mass: def.mass };
 }
+
+/* ===================== RECORDED MEDIA: music + interface sounds =====================
+   Music: "Syntheticity" (menu, garage) and "Retribution" (riding) by Tanner Helland, CC BY 4.0 — streamed from audio/*.mp3 through the
+   game's master bus, so mute, the host's audio/pause state and a hidden page silence it like everything else.
+   Interface sounds: Kenney "Interface Sounds", CC0. If a file is missing (e.g. a build without the audio folder) the game simply carries on. */
+const MEDIA = (() => {
+  const UI = ['point', 'combo', 'mission', 'level', 'map', 'record', 'lost', 'click', 'buy'], buf = {};
+  let el = null, g = null, cur = null, fade = 0, lastT = 0;
+  function load() {
+    if (!audio || !audio.ctx) return;
+    for (const k of UI) fetch('audio/ui_' + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(0)).then(a => audio.ctx.decodeAudioData(a)).then(b => { buf[k] = b; }).catch(() => { });
+  }
+  /* returns true when a recorded sound was played */
+  function ui(k) { const b = buf[k], v = CFG.uiVol; if (!b || !v || !audio.ctx || audio.ctx.state !== 'running') return !!(b && v === 0);
+    const s = audio.ctx.createBufferSource(), gg = audio.ctx.createGain(); gg.gain.value = 0.55 * v; s.buffer = b; s.connect(gg); gg.connect(audio.master); s.start(); return true; }
+  function ensure() {
+    if (el || !audio || !audio.ctx || !audio.master) return !!el;
+    try { el = new Audio(); el.loop = true; el.preload = 'auto'; el.crossOrigin = 'anonymous'; const src = audio.ctx.createMediaElementSource(el); g = audio.ctx.createGain(); g.gain.value = 0; src.connect(g); g.connect(audio.master); el.addEventListener('error', () => { el.dataset.bad = el.src; }); } catch (e) { el = null; }
+    return !!el;
+  }
+  /* called every frame: which track the screen wants, how loud, and whether it may play right now */
+  function tick() {
+    const now = performance.now(); if (now - lastT < 200) return; lastT = now;
+    if (!ensure()) return;
+    const want = { menu: 'menu', garage: 'menu', ride: 'ride', pause: 'ride' }[GM.state] || null, run = audio.ctx.state === 'running' && !PLAT.silent() && GM.state !== 'pause';
+    const vol = (CFG.music == null ? 0.5 : CFG.music) * (want === 'ride' ? 0.42 : GM.state === 'garage' && GAR.eng ? 0.45 : 1) * 0.6;
+    const t = audio.ctx.currentTime;
+    if (want !== cur) { /* fade out, swap the track, fade back in */
+      if (fade === 0) { fade = 1; g.gain.setTargetAtTime(0, t, 0.15); setTimeout(() => { cur = want; fade = 0; if (want) { el.src = 'audio/music_' + want + '.mp3'; if (run && vol > 0) el.play().catch(() => { }); } else el.pause(); }, 550); }
+      return;
+    }
+    if (!want || !run || vol <= 0) { if (!el.paused) el.pause(); return; }
+    if (el.paused && !el.dataset.bad) el.play().catch(() => { });
+    g.gain.setTargetAtTime(vol, t, 0.3);
+  }
+  return { load, ui, tick, dbg: () => ({ cur, paused: el ? el.paused : null, src: el ? el.src.split('/').pop() : null, vol: g ? +g.gain.value.toFixed(3) : null, ui: Object.keys(buf).length, t: el ? +el.currentTime.toFixed(1) : 0, rs: el ? el.readyState : null, err: el && el.error ? el.error.code : 0, ctx: audio.ctx.state }) };
+})();
 
 /* ===================== AUDIO ENGINE (Web Audio) ===================== */
 class AudioEngine {
@@ -3260,7 +3301,7 @@ const CAREER = (() => {
   const newRun = () => ({ score: 0, pot: 0, mult: 1, comboT: 0, last: null, comboMax: 1, wheelieLong: 0, wheelieTot: 0, stoppieLong: 0, slideLong: 0, nm: 0, pnm: 0, nmClean: 0, dist: 0, top: 0, clean: 0, gearTop: false, vtSw: 0, vt4T: 0, bandT: 0, fastT: 0, time: 0, moveT: 0, split: {}, crashes: 0,
     w: { t: 0, p: 0 }, st: { t: 0, p: 0 }, sl: { t: 0, p: 0 }, vOn: false, lastS: null, missions: [], xp: 0, cr: 0, taDone: false, map: curMap(), newRec: {} });
   /* ---------- UI sounds ---------- */
-  function snd(kind) { const v = CFG.uiVol; if (!v || !audio.ctx || audio.ctx.state !== 'running') return; const c = audio.ctx, t = c.currentTime;
+  function snd(kind) { if (MEDIA.ui(kind)) return; const v = CFG.uiVol; if (!v || !audio.ctx || audio.ctx.state !== 'running') return; /* recorded sound first; the synth chime only if the file is missing */ const c = audio.ctx, t = c.currentTime;
     const seq = { point: [[880, 0, 0.07]], combo: [[660, 0, 0.06], [990, 0.07, 0.09]], mission: [[523, 0, 0.1], [659, 0.1, 0.1], [784, 0.2, 0.2]], level: [[392, 0, 0.1], [523, 0.1, 0.1], [659, 0.2, 0.1], [784, 0.3, 0.25]], map: [[330, 0, 0.14], [494, 0.14, 0.14], [659, 0.28, 0.35]], record: [[784, 0, 0.08], [1047, 0.09, 0.2]], lost: [[220, 0, 0.18]] }[kind] || [];
     for (const [f, d, len] of seq) { const o = c.createOscillator(), g = c.createGain(); o.type = kind === 'lost' ? 'sawtooth' : 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(0.05 * v, t + d + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t + d + len); o.connect(g); g.connect(c.destination); o.start(t + d); o.stop(t + d + len + 0.02); } }
   const pop = (txt, cls) => { popQ.push([txt, cls || '']); if (popQ.length > 5) popQ.shift(); };
@@ -3666,7 +3707,7 @@ class Traffic {
 /* ===================== GAME ===================== */
 const $ = id => document.getElementById(id);
 const IS_TOUCH = PLAT.touch() != null ? PLAT.touch() : ('ontouchstart' in window) || navigator.maxTouchPoints > 0; /* on Playgama the Bridge's device type decides the control scheme */
-const CFG = { wc: 0, stA: true, uiVol: 0.5, map: 'training', slideA: true, autoBlip: true, quick: true, preset: 'sport', sens: 1, lin: 1.3, resp: 1, leanSp: 1, counter: true, tc: true, abs: true, snd: 'realtime', debug: false, hv: 2, trans: 'auto', weather: 'dry', assist: IS_TOUCH ? 1 : 0.5, quality: IS_TOUCH ? 1 : 2, bloom: true, mirrors: true, gyro: false, volume: 0.8, fov: 70, fps: false, mode: 'free', frTraffic: true, bike: 'rl1000', custom: {}, vtecLamp: true };
+const CFG = { wc: 0, stA: true, uiVol: 0.5, music: 0.5, map: 'training', slideA: true, autoBlip: true, quick: true, preset: 'sport', sens: 1, lin: 1.3, resp: 1, leanSp: 1, counter: true, tc: true, abs: true, snd: 'realtime', debug: false, hv: 2, trans: 'auto', weather: 'dry', assist: IS_TOUCH ? 1 : 0.5, quality: IS_TOUCH ? 1 : 2, bloom: true, mirrors: true, gyro: false, volume: 0.8, fov: 70, fps: false, mode: 'free', frTraffic: true, bike: 'rl1000', custom: {}, vtecLamp: true };
 if (IS_TOUCH && navigator.deviceMemory && navigator.deviceMemory <= 3) CFG.quality = 0; // low-memory phones start on LOW; the frame-rate monitor steps down further while riding
 try { Object.assign(CFG, JSON.parse(STORE.get('redline.cfg') || '{}')); } catch (e) { }
 if (PLAT.pg) { if (!CFG.langPicked) CFG.lang = PLAT.lang(); } /* Playgama: the platform's language, English otherwise; a language the player picked in the game stays */
@@ -4148,7 +4189,7 @@ function render(now) {
 function frame(t) {
   requestAnimationFrame(frame);
   const now = t / 1000; let dt = now - GM.last; GM.last = now; if (!(dt > 0)) return; if (dt > 0.1) dt = 0.1;
-  GM.frame++;
+  GM.frame++; MEDIA.tick();
   if (GM.state === 'garage') { GM.fpsNow = lerp(GM.fpsNow || 60, 1 / dt, 0.05); if (CFG.debug) debugPanel(); garageFrame(dt, now); return; }
   if (GM.state === 'ride') {
     GM.startT += dt;
@@ -4360,7 +4401,7 @@ async function boot() {
   try { await audio.setEngine(bikeById(CFG.bike), curCustom().exhaust, p => prog(0.35 + p * 0.45)); } catch (e) { console.error(e); }
   msg.textContent = 'BUILDING TOKYO'; await new Promise(r => setTimeout(r, 30));
   try { initGraphics(); } catch (e) { console.error(e); return fail('COULD NOT START GRAPHICS: ' + (e && e.message ? e.message : 'WEBGL UNAVAILABLE')); }
-  prog(1);
+  prog(1); MEDIA.load();
   document.body.classList.toggle('touch', IS_TOUCH); initInput(); initMenus(); applyTrans();
   show('dbg', !!CFG.debug); bike.gear = 0; bike.stopEngine(); bike.rpm = 0;
   GM.state = 'menu'; GM.last = performance.now() / 1000;
